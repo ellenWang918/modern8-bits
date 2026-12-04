@@ -1,5 +1,12 @@
+import { useEffect, useState, type FormEvent } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
+import { Card } from '../Card/Card'
+import { Input } from '../Input/Input'
+import { CarbonIcon } from '../Icon/CarbonIcon'
 import { Button } from './Button'
+import { ButtonGroupsExample } from '../../docs/ButtonGroupsExample'
+import '../../docs/button-overview.css'
 
 const meta = {
   title: 'Component/Button',
@@ -8,63 +15,177 @@ const meta = {
   argTypes: {
     variant: { control: 'inline-radio', options: ['contained', 'outline', 'ghost', 'pixel'] },
     size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
+    leadingIcon: { control: false },
+    trailingIcon: { control: false },
     iconOnly: { control: false },
     type: { control: false },
   },
   parameters: {
-    docs: { description: { component: 'Use buttons for clear actions. Keep pixel geometry as a restrained accent.' } },
+    docs: { description: { component: 'Use button emphasis to show which action matters most. Keep pixel geometry as a restrained accent.' } },
   },
 } satisfies Meta<typeof Button>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Contained: Story = { args: { children: 'Get started', variant: 'contained', size: 'small' } }
-export const Outline: Story = { args: { children: 'Learn more', variant: 'outline', size: 'small' } }
-export const Ghost: Story = { args: { children: 'Explore', variant: 'ghost', size: 'small' } }
-export const Pixel: Story = { args: { children: 'Explore system', variant: 'pixel', size: 'small' } }
-export const Sizes: Story = {
-  render: (args) => <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-    <Button {...args} size="small">Small</Button>
-    <Button {...args} size="medium">Medium</Button>
-    <Button {...args} size="large">Large</Button>
-  </div>,
+const actionRow = { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--m8-space-3)' } as const
+
+function ProjectDetailsExample() {
+  const [savedName, setSavedName] = useState('Website refresh')
+  const [name, setName] = useState(savedName)
+  const [attempted, setAttempted] = useState(false)
+  const [pendingName, setPendingName] = useState<string | null>(null)
+  const [status, setStatus] = useState('')
+  const loading = pendingName !== null
+  const error = attempted && !name.trim() ? 'Enter a project name.' : undefined
+
+  useEffect(() => {
+    if (pendingName === null) return
+    const timer = window.setTimeout(() => {
+      setSavedName(pendingName)
+      setName(pendingName)
+      setPendingName(null)
+      setStatus(`Saved “${pendingName}”.`)
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [pendingName])
+
+  function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (loading) return
+    setAttempted(true)
+    const projectName = name.trim()
+    if (!projectName) {
+      setStatus('')
+      return
+    }
+    setPendingName(projectName)
+    setStatus('Saving project details.')
+  }
+
+  function cancel() {
+    setName(savedName)
+    setAttempted(false)
+    setStatus('Edits discarded.')
+  }
+
+  return (
+    <Card title="Project details" style={{ inlineSize: '100%', maxInlineSize: '32rem' }}>
+      <form onSubmit={save} style={{ display: 'grid', gap: 'var(--m8-space-4)' }}>
+        <Input label="Project name" value={name} onChange={event => setName(event.target.value)} error={error} readOnly={loading} />
+        <div style={actionRow}>
+          <Button type="submit" size="medium" loading={loading} loadingLabel="Saving…">Save changes</Button>
+          <Button variant="outline" size="medium" onClick={cancel} disabled={loading}>Cancel</Button>
+          <Button variant="ghost" size="medium" onClick={() => setStatus(`Preview · ${name.trim() || 'Untitled project'}`)} disabled={loading}>Preview</Button>
+        </div>
+        <div role="status" style={{ minBlockSize: '1.5em' }}>{status}</div>
+      </form>
+    </Card>
+  )
 }
 
-export const IconOnly: Story = {
-  render: () => {
-    const sizes = [
-      { label: 'Small', size: 'small' as const },
-      { label: 'Medium', size: 'medium' as const },
-      { label: 'Large', size: 'large' as const },
-    ]
-    const treatments = [
-      { label: 'Contained', variant: 'contained' as const },
-      { label: 'Outline', variant: 'outline' as const },
-      { label: 'Ghost', variant: 'ghost' as const },
-      { label: 'Disable', variant: 'contained' as const, disabled: true },
-    ]
+export const ActionHierarchy: Story = {
+  render: () => <ProjectDetailsExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const input = canvas.getByRole('textbox', { name: 'Project name' })
+    const save = canvas.getByRole('button', { name: 'Save changes' })
+    await userEvent.clear(input)
+    await userEvent.click(save)
+    await expect(input).toHaveAttribute('aria-invalid', 'true')
 
-    return (
-      <div role="group" aria-label="Icon-only buttons by size and treatment" style={{ display: 'grid', gridTemplateColumns: 'auto repeat(4, min-content)', alignItems: 'center', gap: 16 }}>
-        <span />
-        {treatments.map(({ label }) => <span key={label}>{label}</span>)}
-        {sizes.flatMap(({ label: sizeLabel, size }) => [
-          <span key={`${size}-label`}>{sizeLabel}</span>,
-          ...treatments.map(({ label, variant, disabled }) => (
-            <Button
-              key={`${size}-${label}`}
-              aria-label={`${label} ${sizeLabel} action`}
-              disabled={disabled}
-              iconOnly
-              size={size}
-              variant={variant}
-            />
-          )),
-        ])}
-      </div>
-    )
+    await userEvent.type(input, 'Button review')
+    await userEvent.tab()
+    await expect(save).toHaveFocus()
+    const idleWidth = save.getBoundingClientRect().width
+    await userEvent.keyboard('{Enter}')
+    const pending = canvas.getByRole('button', { name: 'Saving…' })
+    await expect(pending).toHaveFocus()
+    await expect(pending).toHaveAttribute('aria-busy', 'true')
+    await expect(pending).toHaveAttribute('aria-disabled', 'true')
+    await expect(pending.getBoundingClientRect().width).toBe(idleWidth)
+    await expect(fireEvent.click(pending)).toBe(false)
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Saved “Button review”.'), { timeout: 2500 })
+    await expect(save).toHaveFocus()
   },
 }
 
-export const Disable: Story = { args: { children: 'Unavailable', variant: 'contained', size: 'small', disabled: true } }
+export const ButtonGroups: Story = {
+  parameters: { canvasPadding: '0' },
+  render: () => <ButtonGroupsExample />,
+}
+
+export const Contained: Story = { args: { children: 'Save changes', variant: 'contained', size: 'medium' } }
+export const Outline: Story = { args: { children: 'Cancel', variant: 'outline', size: 'medium' } }
+export const Ghost: Story = { args: { children: 'Preview', variant: 'ghost', size: 'medium' } }
+export const Pixel: Story = { args: { children: 'Start a project', variant: 'pixel', size: 'medium' } }
+
+const sizeExamples = [
+  { size: 'small', name: 'Small', height: 32, use: 'Dense rows and toolbars.' },
+  { size: 'medium', name: 'Medium', height: 40, use: 'Everyday actions.' },
+  { size: 'large', name: 'Large', height: 48, use: 'Touch-first layouts.' },
+] as const
+
+export const Sizes: Story = {
+  args: { children: 'Continue' },
+  parameters: { canvasPadding: '0' },
+  render: (args) => (
+    <ul className="m8-button-size-specimens" aria-label="Button sizes">
+      {sizeExamples.map(({ size, name, height, use }) => (
+        <li key={size} className="m8-button-size-specimen">
+          <div className="m8-button-specimen__copy">
+            <h3>{name} <span>{height} px</span></h3>
+            <p>{use}</p>
+          </div>
+          <div className="m8-button-specimen__sample"><Button {...args} size={size} /></div>
+        </li>
+      ))}
+    </ul>
+  ),
+}
+
+export const WithIcons: Story = {
+  parameters: { canvasPadding: '0' },
+  render: () => (
+    <div>
+      <div className="m8-button-icon-specimen">
+        <div className="m8-button-specimen__copy">
+          <h3>Before the label</h3>
+          <p>Use a familiar symbol to help identify the action.</p>
+        </div>
+        <div className="m8-button-specimen__sample">
+          <Button size="medium" variant="outline" leadingIcon={<CarbonIcon name="add" />}>Add item</Button>
+        </div>
+      </div>
+      <div className="m8-button-icon-specimen">
+        <div className="m8-button-specimen__copy">
+          <h3>After the label</h3>
+          <p>Use a directional cue where it helps show what comes next.</p>
+        </div>
+        <div className="m8-button-specimen__sample">
+          <Button size="medium" trailingIcon={<CarbonIcon name="arrowRight" />}>Continue</Button>
+        </div>
+      </div>
+    </div>
+  ),
+}
+
+export const IconOnly: Story = {
+  parameters: { canvasPadding: '0' },
+  render: () => (
+    <div className="m8-button-icon-specimen m8-button-icon-specimen--only">
+      <div className="m8-button-specimen__copy">
+        <h3>Icon only</h3>
+        <p>Use a familiar symbol for a compact action and give it an accessible name, such as Close.</p>
+      </div>
+      <div className="m8-button-specimen__sample">
+        <Button iconOnly aria-label="Add item" leadingIcon={<CarbonIcon name="add" />} size="small" />
+        <Button iconOnly aria-label="Download file" leadingIcon={<CarbonIcon name="download" />} size="medium" variant="outline" />
+        <Button iconOnly aria-label="Close" leadingIcon={<CarbonIcon name="close" />} size="large" variant="ghost" />
+      </div>
+    </div>
+  ),
+}
+
+export const Loading: Story = { args: { children: 'Save changes', size: 'medium', loading: true, loadingLabel: 'Saving…' } }
+export const Disable: Story = { args: { children: 'Unavailable', variant: 'contained', size: 'medium', disabled: true } }

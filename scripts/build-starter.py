@@ -18,6 +18,9 @@ with tempfile.TemporaryDirectory(prefix='modern8-starter-') as folder:
     for section in ['components', 'styles', 'patterns']:
         shutil.copytree(storybook / 'src' / section, target / 'src' / section, ignore=shutil.ignore_patterns('*.stories.tsx', '*.test.*'))
     shutil.copyfile(root / 'USAGE.md', target / 'USAGE.md')
+    notices = target / 'public' / 'notices'
+    notices.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(public / 'notices' / 'carbon-icons.txt', notices / 'carbon-icons.txt')
     package = {'name': 'modern8-bits-starter', 'private': True, 'version': '0.1.0', 'type': 'module', 'scripts': {'dev': 'vite', 'build': 'tsc --noEmit && vite build', 'preview': 'vite preview'}, 'dependencies': {name: version(name) for name in ['react', 'react-dom']}, 'devDependencies': {name: version(name) for name in ['vite', '@vitejs/plugin-react', 'typescript', '@types/react', '@types/react-dom']}}
     (target / 'package.json').write_text(json.dumps(package, indent=2), encoding='utf-8')
     (target / 'tsconfig.json').write_text(json.dumps({'compilerOptions': {'target': 'ES2022', 'lib': ['ES2022', 'DOM', 'DOM.Iterable'], 'module': 'ESNext', 'moduleResolution': 'bundler', 'jsx': 'react-jsx', 'strict': True, 'skipLibCheck': True, 'esModuleInterop': True}, 'include': ['src']}), encoding='utf-8')

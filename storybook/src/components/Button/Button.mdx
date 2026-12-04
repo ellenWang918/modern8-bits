@@ -1,61 +1,143 @@
-import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { Button } from './Button'
+import '../../foundations/grid.css'
+import '../../docs/button-overview.css'
 
 <Meta of={ButtonStories} name="Overview" />
 
-# Button
+<main className="m8-grid-guide m8-button-guide sb-unstyled">
+  <header className="m8-grid-header">
+    <div className="m8-grid-header__content">
+      <h1 id="button-overview" tabIndex={-1}>Button</h1>
+      <p>Show what someone can do and make the next step clear.</p>
+    </div>
+  </header>
 
-Buttons trigger an action or move someone to the next step. Use a short, clear label that describes what will happen.
+  <div className="m8-grid-body">
+    <nav className="m8-grid-toc" aria-label="Button overview sections">
+      <h2>On this page</h2>
+      <div className="m8-grid-toc__links">
+        <a href="#button-style">Choose a style</a>
+        <a href="#button-example">Try it in a form</a>
+        <a href="#button-groups">Button groups</a>
+        <a href="#button-size-icons">Sizes</a>
+        <a href="#button-icons">Icons</a>
+        <a href="#button-feedback">Loading and unavailable actions</a>
+        <a href="#button-implementation">For developers</a>
+      </div>
+      <a className="m8-grid-back-top" href="#button-overview" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+    </nav>
 
-## Overview
+    <div className="m8-grid-content">
+      <section className="m8-grid-section" aria-labelledby="button-style">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-style" tabIndex={-1}>Choose a style</h2>
+          <p>Give each form or dialog one clear main action. Use short labels that say what happens, like “Save changes” or “Add item”. Use a link when someone is going to another page.</p>
+        </div>
+        <div className="m8-grid-two-up">
+          <article>
+            <h3>Contained</h3>
+            <p>Use for the main action, such as saving a form.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Contained} inline /></div>
+          </article>
+          <article>
+            <h3>Outline</h3>
+            <p>Use for a visible alternative, like Cancel next to Save changes.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Outline} inline /></div>
+          </article>
+          <article>
+            <h3>Ghost</h3>
+            <p>Use for a supporting action, like previewing a draft.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Ghost} inline /></div>
+          </article>
+          <article>
+            <h3>Pixel</h3>
+            <p>A thin outline with stepped corners for an occasional 8-bit accent.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Pixel} inline /></div>
+          </article>
+        </div>
+      </section>
 
-The Button component has contained, outline, ghost, and pixel treatments, plus a disabled state and three sizes. It uses semantic theme tokens, so its colors adapt when you switch the Storybook appearance between light and dark.
+      <section className="m8-grid-section" aria-labelledby="button-example">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-example" tabIndex={-1}>Try it in a form</h2>
+          <p>Change the project name, then try Save changes, Cancel, or Preview. Clear the field and try saving to see what happens when the name is missing.</p>
+        </div>
+        <div className="m8-button-preview"><Story of={ButtonStories.ActionHierarchy} inline /></div>
+        <p className="m8-grid-caption">Use the Storybook toolbar to compare the example in light, dark, and Low-fidelity. The form resets when you leave the page.</p>
+      </section>
 
-## Variants
+      <section className="m8-grid-section" aria-labelledby="button-groups">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-groups" tabIndex={-1}>Button groups</h2>
+          <p>Group actions that affect the same thing. Use at most one Contained button, give buttons the same height, and leave 12 px between them.</p>
+          <p>On narrow, touch-first web layouts, use 48 px buttons. Stack form and dialog actions when labels need more room, keeping the same reading and keyboard order.</p>
+        </div>
+        <div className="m8-button-specimens"><Story of={ButtonStories.ButtonGroups} inline /></div>
+        <p><strong>Multi-step flows.</strong> Put Back at the start and Continue at the end. If a mobile footer stays in view while scrolling, allow for the safe area and reserve room below the content.</p>
+        <p><strong>Native apps.</strong> Follow the host platform’s conventions for dialog action order and touch targets.</p>
+      </section>
 
-Use contained for the main action, outline or ghost for lower emphasis, and pixel for a selective stepped accent.
+      <section className="m8-grid-section" aria-labelledby="button-size-icons">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-size-icons" tabIndex={-1}>Sizes</h2>
+          <p>Give compact buttons room around them. On narrow screens, let long labels wrap and keep related actions in reading order.</p>
+        </div>
+        <div className="m8-button-specimens"><Story of={ButtonStories.Sizes} inline /></div>
+      </section>
 
-### Contained
+      <section className="m8-grid-section" aria-labelledby="button-icons">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-icons" tabIndex={-1}>Icons</h2>
+          <p>Button examples use Carbon icons. <a href="./?path=/docs/foundation-icons--docs" target="_top">See the Icons foundation.</a></p>
+        </div>
+        <div className="m8-button-specimens">
+          <Story of={ButtonStories.WithIcons} inline />
+          <Story of={ButtonStories.IconOnly} inline />
+        </div>
+      </section>
 
-<Canvas of={ButtonStories.Contained} layout="centered" story={{ inline: true }} />
+      <section className="m8-grid-section" aria-labelledby="button-feedback">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-feedback" tabIndex={-1}>Loading and unavailable actions</h2>
+        </div>
+        <div className="m8-grid-two-up">
+          <article>
+            <h3>Show when work is underway</h3>
+            <p>Change the label to something specific like “Saving…”. Keep the button in place and prevent the action from running again while it’s busy.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Loading} inline /></div>
+          </article>
+          <article>
+            <h3>Explain what someone can do</h3>
+            <p>When a person can fix a form error, let them submit and show what to correct. When an action is unavailable, explain why nearby if the reason is unclear.</p>
+            <div className="m8-button-preview"><Story of={ButtonStories.Disable} inline /></div>
+          </article>
+        </div>
+      </section>
 
-### Outline
-
-<Canvas of={ButtonStories.Outline} layout="centered" story={{ inline: true }} />
-
-### Ghost
-
-<Canvas of={ButtonStories.Ghost} layout="centered" story={{ inline: true }} />
-
-### Disable
-
-Disabled buttons communicate that an action is currently unavailable. Pair the disabled state with nearby guidance when people need to know how to make the action available.
-
-<Canvas of={ButtonStories.Disable} layout="centered" story={{ inline: true }} />
-
-### Pixel
-
-<Canvas of={ButtonStories.Pixel} layout="centered" story={{ inline: true }} />
-
-### Sizes
-
-Small, medium, and large use the authored 32/40/48px visible heights. Use large controls for touch-heavy layouts. Allow adequate spacing around compact controls; visible height alone does not establish touch-target suitability. Ordinary labels use IBM Plex Sans; pixel labels use IBM Plex Mono.
-
-<Canvas of={ButtonStories.Sizes} layout="centered" story={{ inline: true }} />
-
-### Icon only
-
-Icon-only buttons use the same four treatments across small, medium, and large sizes. Each button has an accessible label for assistive technology.
-
-<Canvas of={ButtonStories.IconOnly} layout="centered" story={{ inline: true }} />
-
-## Alignment
-
-Centre the control and keep its focus ring and hit area fixed. Check the visible icon and label together; any optical correction belongs inside the shared asset or component. The current Button uses a fixed arrow, so do not apply the play-icon example's offset to it. Follow the <a href="./?path=/docs/foundation-alignment--docs" target="_top">Alignment foundation</a> for examples and review rules.
-
-## Component API
-
-`Button` also accepts the standard HTML button attributes, including `disabled`, `type`, and event handlers.
-
-<ArgTypes of={Button} />
+      <section className="m8-grid-section" aria-labelledby="button-implementation">
+        <div className="m8-grid-section__heading">
+          <h2 id="button-implementation" tabIndex={-1}>For developers</h2>
+        </div>
+        <details>
+          <summary>React props and loading example</summary>
+          <p>Use <code>type="submit"</code> for form submission. Pass <code>leadingIcon</code> or <code>trailingIcon</code> for decorative icons. For <code>iconOnly</code>, supply an icon and an accessible name with <code>aria-label</code> or <code>aria-labelledby</code>.</p>
+          <p>Pass the loading state from the first render so the Button can reserve space for both labels. Guard the form’s submit handler while the request is pending and announce completion or errors in a status region.</p>
+          <pre><code>{`<Button
+  type="submit"
+  size="medium"
+  loading={isSaving}
+  loadingLabel="Saving…"
+>
+  Save changes
+</Button>`}</code></pre>
+          <div className="m8-grid-table-wrap" role="region" aria-label="Button properties" tabIndex={0}>
+            <ArgTypes of={Button} />
+          </div>
+        </details>
+        <p><a href="./?path=/docs/foundation-alignment--docs" target="_top">See the Alignment foundation for icon placement.</a></p>
+      </section>
+    </div>
+  </div>
+</main>

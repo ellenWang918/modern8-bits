@@ -163,7 +163,11 @@ IBM Plex Sans is a proportional sans-serif. IBM Plex Mono is the monospaced comp
 
 Figma text-style paths are authoritative. CSS bundles use `--m8-type-` plus the style path: `body/base` maps to `--m8-type-body-base-font` with companion family, size, weight, line-height, and tracking properties. Below 672px, the three `/mobile` styles override their base display/heading roles. Body and controls retain their size. Fonts fall back to Arial or Courier New, so line wrapping can differ.
 
-Button visible heights are 32/40/48px. Code Input uses the medium 44px field and Checkbox the medium 20px box. Default Card uses authored 24px padding, 32px content gap, and 8px radius; pixel Card keeps crisp corners. Ordinary UI labels use Sans; Mono remains for metadata and pixel accents. See the Design Token page for supported subsets and Figma/API differences.
+Button minimum heights are 32/40/48px. Choose 32px for dense layouts, 40px for everyday actions, and 48px for touch-first actions. Let the control grow when a label wraps. Code Input uses the medium 44px field and Checkbox the medium 20px box. Default Card uses authored 24px padding, 32px content gap, and 8px radius. Pixel Card keeps crisp corners. Ordinary UI labels use Sans, with Mono for metadata and pixel accents. See the Design Token page for supported subsets and Figma/API differences.
+
+## Iconography
+
+Use Carbon Icons for interface actions, navigation, and status. Render 16px icons beside button labels and 16/20/24px icons inside small/medium/large icon-only buttons. Let icons inherit the text colour and pair status icons with readable wording. Give icon-only controls an accessible action name. See Storybook’s **Foundation → Icons** for the common set and source links.
 
 ## Motion
 

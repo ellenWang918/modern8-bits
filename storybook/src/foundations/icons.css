@@ -1,0 +1,41 @@
+.m8-icons-guide :is(h1, h2)[id] { scroll-margin-top: var(--m8-space-6); }
+
+.m8-icons-guide .m8-grid-toc .m8-grid-back-top {
+  display: grid;
+  padding: 0;
+  color: var(--m8-action-on-primary);
+}
+
+.m8-icons-guide .m8-grid-toc .m8-grid-back-top:hover { color: var(--m8-text-primary); text-decoration: none; }
+.m8-icons-guide .m8-icons-controls { grid-template-columns: minmax(0, 12rem); }
+
+.m8-icons-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--m8-stroke-hairline);
+  margin: var(--m8-space-4) 0 0;
+  padding: var(--m8-stroke-hairline);
+  list-style: none;
+  color: var(--m8-text-primary);
+  background: var(--m8-border-default);
+}
+
+.m8-icons-gallery li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--m8-space-3);
+  padding: var(--m8-space-4);
+  background: var(--m8-background-canvas);
+}
+
+.m8-icons-gallery__sample {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  background: var(--m8-background-surface);
+}
+
+.m8-icons-guide .m8-icons-gallery h3 { margin: 0; font: var(--m8-type-body-base-font); font-weight: 600; }
+.m8-icons-guide .m8-icons-gallery p { margin: 0; color: var(--m8-text-secondary); font: var(--m8-type-body-small-font); }

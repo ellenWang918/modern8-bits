@@ -17,7 +17,7 @@ Modern8-bits is a growing design system for building consistent digital experien
 
 It prioritizes people building responsive web products with coding agents, including people without design skills, while supporting designers and developers with explicit foundations. The visual direction is industry-neutral: contemporary interfaces with subtle nostalgia and optional pixel details.
 
-The first release targets one fixed theme with light and dark appearances, plus an independent low-fidelity presentation for reviewing structure. Start with [USAGE.md](USAGE.md) and the local Storybook's Foundation / Getting Started page. See the [confirmed brief](.scratch/foundations-first-release/spec.md) and [one-week plan](.scratch/foundations-first-release/plan.md).
+The first release targets one fixed theme with light and dark appearances, plus an independent low-fidelity presentation for reviewing structure. Start with [USAGE.md](USAGE.md) and Storybook’s **Get started → Getting Started** page. Read the [AI usage guidelines](docs/guides/ai-usage-guidelines.md) for a coding-agent prompt, a worked example, and a review checklist. See the [confirmed brief](.scratch/foundations-first-release/spec.md) and [one-week plan](.scratch/foundations-first-release/plan.md).
 
 ## What's included
 

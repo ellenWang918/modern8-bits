@@ -59,7 +59,6 @@
 .sbdocs .m8-variables .m8-button { font: var(--m8-type-button-label-sm-font); }
 .sbdocs .m8-variables .m8-button--medium { font: var(--m8-type-button-label-md-font); }
 .sbdocs .m8-variables .m8-button--large { font: var(--m8-type-button-label-lg-font); }
-.sbdocs .m8-variables .m8-button--pixel { font-family: var(--m8-type-mono); }
 .sbdocs .m8-variables .m8-button__label { font: inherit; }
 .sbdocs .m8-variables .m8-button__icon { font-size: 16px; }
 .sbdocs .m8-variables__colour-table tr { background: transparent; border: 0; }

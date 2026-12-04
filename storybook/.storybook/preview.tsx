@@ -15,7 +15,7 @@ const preview: Preview = {
         if (sectionDifference !== 0) return sectionDifference
 
         if (sectionA === 'Get started' && a.title !== b.title) {
-          const pageOrder = ['Overview', 'Getting Started', 'Start Project']
+          const pageOrder = ['Overview', 'Getting Started', 'Start Project', 'AI Usage Guidelines']
           return pageOrder.indexOf(a.title.split('/')[1]) - pageOrder.indexOf(b.title.split('/')[1])
         }
 
@@ -25,7 +25,7 @@ const preview: Preview = {
         }
 
         if (a.title === b.title && a.title === 'Component/Button') {
-          const buttonOrder = ['Overview', 'Contained', 'Outline', 'Ghost', 'Disable', 'Pixel', 'Sizes', 'Icon Only']
+          const buttonOrder = ['Overview', 'Action Hierarchy', 'Button Groups', 'Contained', 'Outline', 'Ghost', 'Pixel', 'Sizes', 'With Icons', 'Icon Only', 'Loading', 'Disable']
           return buttonOrder.indexOf(a.name) - buttonOrder.indexOf(b.name)
         }
 

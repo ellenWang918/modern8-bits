@@ -30,7 +30,7 @@ export function FoundationUsage() {
       <p>The documentation's right contents rail moves above the content below 960px; colour-table rows stack below 672px. These documentation-specific adaptations do not change the product layout breakpoints.</p>
       <h3>Supported component mapping</h3>
       <ul>
-        <li>Button: small/medium/large map to 32/40/48px. Ordinary labels use Sans; the pixel treatment uses Mono. Use large controls for touch-heavy layouts and allow adequate spacing around compact controls.</li>
+        <li>Button sizes map to 32px, 40px, and 48px. Labels use IBM Plex Sans across all treatments. The Pixel style adds a thin stepped outline. Use large controls for touch-heavy layouts and allow space around compact controls.</li>
         <li>Input: the code component uses Figma's medium 44px input. Figma's small and large options are not exposed by its code API.</li>
         <li>Checkbox: the code component uses the medium 20px box. Small and indeterminate Figma options do not imply code support.</li>
         <li>Card: shared default surface, border, heading, and body roles. Figma's small layout and additional slots differ from the code API.</li>
