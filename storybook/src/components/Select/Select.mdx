@@ -1,0 +1,47 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Select.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Select" intro="Choose one value from a known list.">
+  <GuideSection id="parts">
+    <ComponentParts name="Select" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Select" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Select" of={Stories.Default} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Select" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Missing choice</h3>
+        <GuideExample><Story of={Stories.Error} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable field</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Pass option or optgroup children. Use defaultValue for an initial value or value and onChange for a controlled form. To submit the selected value with the form, give the control a name.</p>
+    <GuideCode code={implementationExamples.Select} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Select properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

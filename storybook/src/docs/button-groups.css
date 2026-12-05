@@ -81,17 +81,7 @@
 }
 
 .m8-button-groups__dialog::backdrop { background: var(--m8-elevation-scrim, rgb(0 0 0 / 40%)); }
-.m8-button-groups__more { position: relative; display: none; }
-.m8-button-groups__more-panel {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: calc(100% + var(--m8-space-2));
-  inset-inline-end: 0;
-  inline-size: max-content;
-  padding: var(--m8-space-1);
-  border: var(--m8-stroke-hairline) solid var(--m8-border-default);
-  background: var(--m8-background-surface);
-}
+.m8-button-groups__more { display: none; }
 
 .m8-button-groups__example .m8-button-groups__projects {
   padding: 0;

@@ -1,0 +1,25 @@
+.m8-demo-stack { display: grid; justify-items: start; gap: var(--m8-space-4); }
+.m8-demo-stack > :is(.m8-field, .m8-list, .m8-progress, [role=region], .m8-tile) { inline-size: 100%; }
+.m8-demo-skeleton { display: grid; gap: var(--m8-space-2); }
+.m8-demo-skeleton .m8-demo-skeleton__title {
+  display: grid;
+  align-items: center;
+  min-block-size: var(--m8-type-heading-card-line-height);
+  margin: 0;
+  font: var(--m8-type-heading-card-font);
+}
+.m8-demo-skeleton .m8-demo-skeleton__body {
+  display: grid;
+  align-items: center;
+  min-block-size: var(--m8-type-body-base-line-height);
+  margin: 0;
+  font: var(--m8-type-body-base-font);
+}
+.m8-demo-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

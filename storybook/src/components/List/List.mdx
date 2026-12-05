@@ -1,0 +1,46 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './List.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="List" intro="Make related items easy to scan in a consistent reading order.">
+  <GuideSection id="parts">
+    <ComponentParts name="List" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="List" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="List" of={Stories.ProjectFiles} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="List" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Numbered steps</h3>
+        <GuideExample><Story of={Stories.NumberedSteps} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Bulleted list</h3>
+        <GuideExample><Story of={Stories.BulletedChecklist} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Use ListItem inside List to keep native list semantics. The rows variant supports leading artwork, a description, and trailing content. Use a unique React key when rendering items from data.</p>
+    <GuideCode code={implementationExamples.List} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="List properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

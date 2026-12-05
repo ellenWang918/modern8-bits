@@ -1,0 +1,23 @@
+.m8-progress { display: grid; gap: var(--m8-space-2); color: var(--m8-text-primary); }
+.m8-progress__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--m8-space-1) var(--m8-space-3); }
+.m8-progress__label { font: var(--m8-type-ui-label-font); overflow-wrap: anywhere; }
+.m8-progress__value { font: var(--m8-type-body-small-font); color: var(--m8-text-secondary); }
+.m8-progress__track { block-size: var(--m8-space-2); overflow: hidden; background: var(--m8-background-subtle); }
+.m8-progress__fill { display: block; block-size: 100%; background: var(--m8-progress-fill, var(--m8-action-primary)); }
+.m8-progress__track[data-pending] .m8-progress__fill { position: relative; inline-size: 30%; animation: m8-progress-sweep 1.6s ease-in-out infinite alternate; }
+@keyframes m8-progress-sweep { from { inset-inline-start: 0; } to { inset-inline-start: 70%; } }
+@media (prefers-reduced-motion: reduce) {
+  .m8-progress__track[data-pending] .m8-progress__fill {
+    inline-size: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--m8-progress-fill, var(--m8-action-primary)) 0 var(--m8-space-2),
+      transparent var(--m8-space-2) var(--m8-space-4)
+    );
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .m8-progress__track { border: var(--m8-stroke-hairline) solid CanvasText; }
+  .m8-progress__fill { forced-color-adjust: none; --m8-progress-fill: Highlight; }
+}

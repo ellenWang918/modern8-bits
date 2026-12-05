@@ -1,0 +1,47 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Radio.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Radio" intro="Choose one option from a visible list.">
+  <GuideSection id="parts">
+    <ComponentParts name="Radio" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Radio" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Radio" of={Stories.ProjectVisibility} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Radio" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Selected option</h3>
+        <GuideExample><Story of={Stories.Selected} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable option</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Use fieldset and legend, give each Radio the same name, and assign distinct values. Use a separate name for each group.</p>
+    <GuideCode code={implementationExamples.Radio} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Radio properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

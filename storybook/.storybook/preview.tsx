@@ -29,6 +29,10 @@ const preview: Preview = {
           return buttonOrder.indexOf(a.name) - buttonOrder.indexOf(b.name)
         }
 
+        if (a.title === b.title && sectionA === 'Component' && a.type !== b.type) {
+          return a.type === 'docs' ? -1 : 1
+        }
+
         return a.title.localeCompare(b.title) || a.name.localeCompare(b.name)
       },
     },
@@ -63,11 +67,19 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story, context) => (
+    (Story, { globals, parameters, viewMode }) => (
       <div
-        data-theme={context.globals.theme}
-        data-presentation={context.globals.presentation ?? 'default'}
-        style={{ minHeight: context.viewMode === 'docs' ? 'auto' : '100vh', padding: context.parameters.canvasPadding ?? '32px' }}
+        className="m8-story-canvas"
+        data-theme={globals.theme}
+        data-presentation={globals.presentation ?? 'default'}
+        style={{
+          minHeight: viewMode === 'docs' ? 'auto' : '100vh',
+          padding: `var(--m8-guide-example-padding, ${parameters.canvasPadding ?? '32px'})`,
+          ...(viewMode === 'story' && parameters.canvasBackground && {
+            background: parameters.canvasBackground,
+            color: 'var(--m8-text-primary)',
+          }),
+        }}
       >
         <Story />
       </div>

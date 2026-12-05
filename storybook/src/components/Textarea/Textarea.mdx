@@ -1,0 +1,47 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Textarea.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Textarea" intro="Collect a response that may need several lines.">
+  <GuideSection id="parts">
+    <ComponentParts name="Textarea" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Textarea" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Textarea" of={Stories.Default} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Textarea" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Invalid entry</h3>
+        <GuideExample><Story of={Stories.Error} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable field</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Textarea uses native HTML attributes including rows, maxLength, required, value, and defaultValue. The default height is four rows and the field resizes vertically.</p>
+    <GuideCode code={implementationExamples.Textarea} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Textarea properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

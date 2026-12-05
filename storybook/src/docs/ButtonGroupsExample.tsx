@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import { Button } from '../components/Button/Button'
-import { CarbonIcon } from '../components/Icon/CarbonIcon'
+import { DropdownMenu } from '../components/DropdownMenu/DropdownMenu'
 import { Input } from '../components/Input/Input'
 import '../styles/elevation.css'
 import './button-groups.css'
@@ -101,16 +101,8 @@ function ProjectToolbar() {
   const [filtered, setFiltered] = useState(false)
   const [reversed, setReversed] = useState(false)
   const [showOwners, setShowOwners] = useState(false)
-  const [expanded, setExpanded] = useState(false)
-  const more = useRef<HTMLDivElement>(null)
-  const moreId = useId()
   const list = projects.filter(project => !filtered || project.active)
   if (reversed) list.reverse()
-
-  function closeMore() {
-    setExpanded(false)
-    more.current?.querySelector('button')?.focus()
-  }
 
   return (
     <>
@@ -118,35 +110,10 @@ function ProjectToolbar() {
         <Button size="medium" variant="outline" aria-pressed={filtered} onClick={() => setFiltered(!filtered)}>Filter</Button>
         <Button size="medium" variant="outline" aria-pressed={reversed} onClick={() => setReversed(!reversed)}>Sort</Button>
         <Button className="m8-button-groups__extra" size="medium" variant="ghost" aria-pressed={showOwners} onClick={() => setShowOwners(!showOwners)}>Show owners</Button>
-        <div
-          ref={more}
-          className="m8-button-groups__more"
-          onKeyDown={event => {
-            if (event.key === 'Escape' && expanded) {
-              event.stopPropagation()
-              closeMore()
-            }
-          }}
-          onBlur={event => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false)
-          }}
-        >
-          <Button
-            size="medium"
-            variant="ghost"
-            iconOnly
-            aria-label="More"
-            aria-expanded={expanded}
-            aria-controls={moreId}
-            leadingIcon={<CarbonIcon name="overflowMenuHorizontal" />}
-            onClick={() => setExpanded(!expanded)}
-          />
-          <div id={moreId} className="m8-button-groups__more-panel" hidden={!expanded}>
-            <Button size="medium" variant="ghost" aria-pressed={showOwners} onClick={() => {
-              setShowOwners(!showOwners)
-              closeMore()
-            }}>Show owners</Button>
-          </div>
+        <div className="m8-button-groups__more">
+          <DropdownMenu label="More" iconOnly items={[
+            { id: 'owners', label: showOwners ? 'Hide owners' : 'Show owners', onSelect: () => setShowOwners(!showOwners) },
+          ]} />
         </div>
       </div>
       <ul className="m8-button-groups__projects" aria-label="Projects">

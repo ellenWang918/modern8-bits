@@ -1,0 +1,24 @@
+.m8-select { position: relative; }
+
+.m8-select .m8-select__control {
+  display: block;
+  appearance: none;
+  padding-inline-end: var(--m8-space-12);
+  text-overflow: ellipsis;
+}
+
+.m8-select__icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--m8-space-4);
+  display: grid;
+  place-items: center;
+  color: var(--m8-icon-primary);
+  pointer-events: none;
+}
+
+.m8-select__control:disabled + .m8-select__icon { color: var(--m8-action-disabled-on-background); }
+
+@media (forced-colors: active) {
+  .m8-select__control:disabled + .m8-select__icon { color: GrayText; }
+}

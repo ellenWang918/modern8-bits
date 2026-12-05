@@ -1,0 +1,59 @@
+.m8-try-it-form {
+  container: m8-try-it-form / inline-size;
+  display: grid;
+  gap: var(--m8-space-4);
+}
+
+.m8-try-it-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--m8-space-3);
+}
+
+.m8-grid-guide .m8-try-it-status,
+.m8-try-it-status {
+  min-block-size: var(--m8-space-6);
+  margin: 0;
+  color: var(--m8-text-secondary);
+  font: var(--m8-type-body-small-font);
+}
+
+.m8-try-it-choices {
+  display: grid;
+  gap: var(--m8-space-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.m8-try-it-choices legend {
+  margin-block-end: var(--m8-space-2);
+  padding: 0;
+  font: var(--m8-type-ui-label-font);
+}
+
+.m8-try-it-choices .m8-checkbox { padding-block: var(--m8-space-3); }
+
+.m8-try-it-dialog {
+  display: grid;
+  justify-items: start;
+  gap: var(--m8-space-4);
+}
+
+@container m8-try-it-form (max-width: 24rem) {
+  .m8-try-it-form__actions { flex-direction: column; }
+  .m8-try-it-form__actions .m8-button {
+    --m8-button-height: var(--m8-button-height-lg);
+    inline-size: 100%;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .m8-try-it-form__actions .m8-button,
+  .m8-button.m8-try-it-dialog-action { --m8-button-height: var(--m8-button-height-lg); }
+}
+
+@media (max-width: 420px) {
+  .m8-button.m8-try-it-dialog-action { --m8-button-height: var(--m8-button-height-lg); }
+}

@@ -1,0 +1,49 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './ProgressBar.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Progress Bar" intro="Show that an operation is underway and how much work remains when the total is known.">
+  <GuideSection id="parts">
+    <ComponentParts name="Progress Bar" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Progress Bar" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Progress Bar" of={Stories.FileUpload} examples={[
+      { label: 'Pending', of: Stories.UnknownDuration },
+      { label: 'Complete', of: Stories.Complete },
+    ]} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Progress Bar" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Unknown duration</h3>
+        <GuideExample><Story of={Stories.UnknownDuration} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Complete</h3>
+        <GuideExample><Story of={Stories.Complete} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Pass a percentage from 0 to 100 as value. Omit value for unknown duration and set pendingText if the default needs more context. Keep progress updates out of a live region unless you announce specific milestones.</p>
+    <GuideCode code={implementationExamples.ProgressBar} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Progress Bar properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

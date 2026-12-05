@@ -102,7 +102,7 @@ Raw colour values belong in palette primitives. Semantic colours reference primi
 | Filled action | `action/primary`, `action/primary/hover`, `action/primary/pressed`, paired with `action/on-primary` |
 | Outlined or ghost action | `action/subtle/hover`, `action/subtle/pressed`, paired with `text/primary` |
 | Persistent selection | `action/selected`, `action/on-selected`, `border/selected`; also show a check mark or another explicit selection cue |
-| Keyboard focus | `border/focus`, with an offset separating it from the control |
+| Keyboard focus | `border/focus` at the control edge, with a contrasting inset on filled controls |
 | Unavailable control | `action/disabled/background`, `action/disabled/on-background`; also use disabled semantics |
 | Status container | `status/error`, `status/success`, `status/info`, each paired with its `status/on-*` foreground |
 | Inline feedback or error indicator | `status/error/text`, `status/success/text`, `status/info/text` on canvas, surface, or raised neutral backgrounds |

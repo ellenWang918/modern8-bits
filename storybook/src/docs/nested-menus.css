@@ -1,31 +1,16 @@
-.m8-nested-menus-guide .m8-nested-menus-modes {
+.m8-nested-menus-modes {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.m8-nested-menus-modes > :last-child {
-  grid-column: auto;
+  gap: var(--m8-space-4);
 }
 
 .m8-nested-menus-options {
   display: flex;
   flex-wrap: wrap;
-  column-gap: var(--m8-space-6);
-  margin-block: var(--m8-space-3);
-}
-
-.m8-nested-menus-options label {
-  display: flex;
   align-items: center;
-  gap: var(--m8-space-2);
-  min-block-size: 44px;
-  font-size: 14px;
-}
-
-.m8-nested-menus-options input {
-  inline-size: 20px;
-  block-size: 20px;
-  margin: 0;
-  accent-color: var(--m8-action-primary);
+  gap: var(--m8-space-4) var(--m8-space-6);
+  min-block-size: var(--m8-input-height-md);
+  margin-block: var(--m8-space-3);
 }
 
 .m8-nested-menus-frame {
@@ -47,7 +32,6 @@
   position: relative;
   display: grid;
   align-content: start;
-  padding: var(--m8-space-1);
 }
 
 .m8-nested-menus-submenu {
@@ -55,54 +39,30 @@
   inset-block-start: -1px;
   inset-inline-start: calc(100% + var(--m8-space-3) + 1px);
   inline-size: calc(100% + 2px);
+  z-index: 1;
 }
 
 .m8-nested-menus-submenu[data-open='false'] {
   visibility: hidden;
 }
 
-.m8-nested-menus-panel button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--m8-space-1);
-  min-block-size: 44px;
-  padding: var(--m8-space-1) var(--m8-space-2);
-  border: 0;
-  border-radius: var(--m8-presentation-radius-small);
+.m8-nested-menus-stage[data-mode='hover'] > .m8-nested-menus-panel > .m8-dropdown__item:hover:not([aria-expanded='true']) {
   background: transparent;
-  color: inherit;
-  font: 500 14px/1.4 var(--m8-presentation-font-interface);
-  text-align: start;
-  cursor: pointer;
-}
-
-.m8-nested-menus-panel button[aria-expanded='true'],
-.m8-nested-menus-stage:not([data-mode='hover']) button:hover,
-.m8-nested-menus-submenu button:hover {
-  background: color-mix(in srgb, var(--m8-text-primary) 10%, transparent);
-}
-
-.m8-nested-menus-guide .m8-nested-menus-panel button:focus-visible {
-  position: relative;
-  z-index: 1;
-  outline-offset: -2px;
 }
 
 .m8-nested-menus-chevron {
-  flex: 0 0 6px;
-  block-size: 6px;
-  border-block-start: 1px solid;
-  border-inline-end: 1px solid;
-  rotate: 45deg;
+  display: grid;
+  flex: none;
+  place-items: center;
+  rotate: -90deg;
 }
 
-.m8-nested-menus-chevron:dir(rtl) { rotate: -45deg; }
+.m8-nested-menus-chevron:dir(rtl) { rotate: 90deg; }
 
 .m8-nested-menus-triangle {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--m8-text-primary) 18%, transparent);
+  background: color-mix(in srgb, var(--m8-text-primary) 12%, transparent);
   pointer-events: none;
 }
 
@@ -114,4 +74,12 @@
 .m8-nested-menus-guide .m8-grid-back-top span {
   font-size: 24px;
   line-height: 1;
+}
+
+@media (max-width: 420px) {
+  .m8-nested-menus-modes { grid-template-columns: minmax(0, 1fr); }
+  .m8-nested-menus-frame { padding: var(--m8-space-2); }
+  .m8-nested-menus-stage { gap: var(--m8-space-2); }
+  .m8-nested-menus-submenu { inset-inline-start: calc(100% + var(--m8-space-2) + 1px); }
+  .m8-nested-menus-panel .m8-dropdown__item { padding-inline: var(--m8-space-2); }
 }

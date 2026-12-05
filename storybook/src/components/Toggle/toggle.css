@@ -1,0 +1,39 @@
+.m8-toggle { position: relative; color: var(--m8-text-primary); }
+.m8-toggle__input { position: absolute; inset-block-start: 0; inset-inline-start: 0; inline-size: 1px; block-size: 1px; opacity: 0; }
+.m8-toggle__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m8-space-3);
+  min-block-size: var(--m8-button-height-lg);
+  font: var(--m8-type-ui-label-font);
+  cursor: pointer;
+}
+.m8-toggle__name { overflow-wrap: anywhere; }
+.m8-toggle__control { display: grid; grid-template-columns: auto auto; align-items: center; gap: var(--m8-space-2); flex: none; }
+.m8-toggle__state { grid-area: 1 / 1; text-align: end; font: var(--m8-type-body-small-font); }
+.m8-toggle__state--on, .m8-toggle__input:checked + label .m8-toggle__state--off { visibility: hidden; }
+.m8-toggle__input:checked + label .m8-toggle__state--on { visibility: visible; }
+.m8-toggle__track {
+  grid-area: 1 / 2;
+  display: grid;
+  align-items: center;
+  inline-size: var(--m8-button-height-md);
+  block-size: var(--m8-space-6);
+  padding: var(--m8-space-1);
+  border: var(--m8-stroke-hairline) solid var(--m8-border-input);
+  background: var(--m8-background-surface);
+}
+.m8-toggle__thumb { justify-self: start; inline-size: var(--m8-space-3); block-size: var(--m8-space-3); background: var(--m8-text-primary); }
+.m8-toggle__input:checked + label .m8-toggle__track { background: var(--m8-action-primary); border-color: var(--m8-action-primary); }
+.m8-toggle__input:checked + label .m8-toggle__thumb { justify-self: end; background: var(--m8-action-on-primary); }
+.m8-toggle__input:focus-visible + label .m8-toggle__track { outline: var(--m8-stroke-pixel) solid var(--m8-border-focus); outline-offset: calc(-1 * var(--m8-stroke-pixel)); }
+.m8-toggle__input:checked:focus-visible + label .m8-toggle__track { outline-color: var(--m8-action-on-primary); }
+.m8-toggle[data-disabled] { color: var(--m8-text-muted); }
+.m8-toggle[data-disabled] label { cursor: default; }
+.m8-toggle[data-disabled] .m8-toggle__track { opacity: .55; }
+.m8-toggle .m8-toggle__description { margin: 0; color: var(--m8-text-secondary); font: var(--m8-type-body-small-font); }
+@media (forced-colors: active) {
+  .m8-toggle__thumb, .m8-toggle__input:checked + label .m8-toggle__thumb { forced-color-adjust: none; background: ButtonText; }
+  .m8-toggle__input:focus-visible + label .m8-toggle__track { outline-color: Highlight; }
+}

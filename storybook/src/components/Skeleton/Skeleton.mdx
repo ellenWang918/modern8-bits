@@ -1,0 +1,49 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Skeleton.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Skeleton Loading" intro="Reserve the shape of content while it loads.">
+  <GuideSection id="parts">
+    <ComponentParts name="Skeleton Loading" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Skeleton Loading" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Skeleton Loading" of={Stories.ProjectSummary} examples={[
+      { label: 'Text lines', of: Stories.TextLines },
+      { label: 'Media block', of: Stories.MediaBlock },
+    ]} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Skeleton Loading" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Text lines</h3>
+        <GuideExample><Story of={Stories.TextLines} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Media block</h3>
+        <GuideExample><Story of={Stories.MediaBlock} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Compose Skeleton shapes to match the loaded layout. Set aria-busy on the content region and keep a short status message outside that region so it can be announced while loading.</p>
+    <GuideCode code={implementationExamples.Skeleton} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Skeleton Loading properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

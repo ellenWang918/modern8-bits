@@ -1,0 +1,31 @@
+.m8-dropdown-example {
+  display: grid;
+  align-content: start;
+  gap: var(--m8-space-4);
+  max-inline-size: 38rem;
+}
+
+.m8-dropdown-example__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m8-space-3);
+}
+
+.m8-dropdown-example__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--m8-space-3);
+  margin-inline-start: auto;
+}
+
+@media (any-pointer: coarse), (max-width: 640px) {
+  .m8-dropdown-example__actions .m8-button { --m8-button-height: var(--m8-button-height-lg); }
+}
+
+@media (max-width: 340px) {
+  .m8-dropdown-example__actions .m8-button { padding-inline: var(--m8-space-3); }
+}

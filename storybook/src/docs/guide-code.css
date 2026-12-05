@@ -1,0 +1,51 @@
+.m8-guide-code {
+  min-inline-size: 0;
+  margin-block: var(--m8-space-4);
+}
+
+.m8-guide-code .docblock-source {
+  margin: 0;
+  border: var(--m8-stroke-hairline) solid var(--m8-border-default);
+  border-radius: var(--m8-radius-none);
+  background: var(--m8-background-surface);
+  box-shadow: none;
+}
+
+.m8-grid-guide .m8-guide-code pre {
+  margin: 0;
+  padding: var(--m8-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--m8-text-primary);
+  font: var(--m8-type-body-small-size)/var(--m8-type-body-small-line-height) var(--m8-type-mono);
+}
+
+.m8-grid-guide .m8-guide-code pre > [class*='language-'] {
+  min-inline-size: 0;
+  font: inherit;
+  /* Override the highlighter's inline white-space style so long lines wrap. */
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+.m8-guide-code[data-theme='light'] pre .token:is(.attr-name, .boolean, .class-name, .number) {
+  color: var(--m8-text-secondary);
+}
+
+.m8-guide-code button {
+  min-block-size: var(--m8-button-height-md);
+  padding-inline: var(--m8-space-3);
+  border-color: var(--m8-border-default);
+  background: var(--m8-background-surface);
+  color: var(--m8-text-primary);
+  font: var(--m8-type-body-small-font);
+}
+
+.m8-guide-code :is([tabindex], button):focus-visible {
+  outline: var(--m8-stroke-pixel) solid var(--m8-border-focus);
+  outline-offset: calc(-1 * var(--m8-stroke-pixel));
+}
+
+@media (any-pointer: coarse), (max-width: 672px) {
+  .m8-guide-code button { min-block-size: var(--m8-button-height-lg); }
+}

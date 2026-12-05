@@ -1,8 +1,33 @@
-.m8-radio { display: flex; align-items: center; gap: var(--m8-space-3); min-height: 44px; color: var(--m8-text-primary); cursor: pointer; }
-.m8-radio input { width: 20px; height: 20px; flex: 0 0 20px; margin: 0; accent-color: var(--m8-action-selected); cursor: inherit; }
-.m8-radio input:focus-visible { outline: var(--m8-stroke-pixel) solid var(--m8-border-focus); outline-offset: 3px; }
+.m8-radio { --m8-radio-size: 20px; position: relative; display: flex; align-items: center; gap: var(--m8-space-3); min-height: 44px; color: var(--m8-text-primary); cursor: pointer; }
+.m8-radio input { width: var(--m8-radio-size); height: var(--m8-radio-size); flex: 0 0 var(--m8-radio-size); margin: 0; accent-color: var(--m8-action-selected); cursor: inherit; }
+.m8-radio input:focus-visible {
+  outline: var(--m8-stroke-pixel) solid var(--m8-border-focus);
+  outline-offset: calc(-1 * var(--m8-stroke-pixel));
+}
+@supports selector(:has(*)) {
+  /* Native radio controls may paint a square outline even with a round border radius. */
+  .m8-radio input:focus-visible { outline: none; }
+  .m8-radio:has(input:focus-visible)::before {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: var(--m8-radio-size);
+    block-size: var(--m8-radio-size);
+    border: var(--m8-stroke-pixel) solid var(--m8-border-focus);
+    border-radius: var(--m8-radius-full);
+    translate: 0 -50%;
+    pointer-events: none;
+    content: '';
+  }
+}
 .m8-radio input:disabled { cursor: not-allowed; }
 .m8-radio:has(input:disabled) { color: var(--m8-action-disabled-on-background); cursor: not-allowed; }
 .m8-radio__label { display: block; font: var(--m8-type-ui-label-font); }
 .m8-radio__message { display: block; color: var(--m8-text-secondary); font: var(--m8-type-body-small-font); }
 .m8-radio:has(input[aria-invalid='true']) .m8-radio__message { color: var(--m8-status-error-text); }
+
+@media (forced-colors: active) {
+  .m8-radio input:focus-visible { outline-color: Highlight; }
+  .m8-radio:has(input:focus-visible)::before { border-color: Highlight; }
+}

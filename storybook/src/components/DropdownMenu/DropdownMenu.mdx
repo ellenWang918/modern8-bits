@@ -1,0 +1,44 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './DropdownMenu.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Dropdown Menu" intro="Open a short list of commands for the current item.">
+  <GuideSection id="parts">
+    <ComponentParts name="Dropdown Menu" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Dropdown Menu" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Dropdown Menu" of={Stories.ProjectMenu} frameHeight="280px" />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Dropdown Menu" />
+    <p>For nested commands, use the <a href="./?path=/docs/pattern-nested-menus--docs" target="_top">Nested Menus pattern</a> and keep hover, keyboard, and touch access available.</p>
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Unavailable menu</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Give each item a stable id, a visible label, and an onSelect handler. Set disabled on an unavailable item. The trigger uses a native popover for dismissal and placement above surrounding content.</p>
+    <GuideCode code={implementationExamples.DropdownMenu} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Dropdown Menu properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

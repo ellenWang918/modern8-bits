@@ -1,0 +1,12 @@
+.m8-edit-project { display: grid; gap: var(--m8-space-6); inline-size: 100%; max-inline-size: 38rem; margin-inline: auto; }
+.m8-edit-project :is(p, fieldset) { margin: 0; }
+.m8-edit-project .m8-card__body { display: grid; justify-items: start; gap: var(--m8-space-3); }
+.m8-edit-project fieldset { border: 0; padding: 0; min-inline-size: 0; }
+.m8-edit-project legend { padding: 0; margin-block-end: var(--m8-space-2); font: var(--m8-type-ui-label-font); }
+.m8-edit-project__fields { display: grid; gap: var(--m8-space-4); }
+.m8-edit-project__actions { display: flex; flex-wrap: wrap; gap: var(--m8-space-3); }
+
+@media (max-width: 420px) {
+  .m8-edit-project__actions { flex-direction: column; }
+  .m8-edit-project__actions > button { inline-size: 100%; }
+}

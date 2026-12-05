@@ -25,7 +25,7 @@
 .m8-grid-guide h3 { margin: 0 0 var(--m8-space-2); font: 500 20px/1.3 var(--m8-presentation-font-display); }
 .m8-grid-guide p { margin: var(--m8-space-3) 0; font-family: var(--m8-presentation-font-interface); line-height: 1.6; }
 .m8-grid-guide a { color: var(--m8-text-primary); text-decoration: underline; text-underline-offset: 4px; }
-.m8-grid-guide :is(button, input, select, a, summary):focus-visible { outline: 2px solid var(--m8-border-focus); outline-offset: 4px; }
+:where(.m8-grid-guide) :where(button, input, textarea, select, a, summary):focus-visible { outline: 2px solid var(--m8-border-focus); outline-offset: 4px; }
 .m8-grid-kicker, .m8-grid-footer { font: 500 11px/1.5 var(--m8-presentation-font-detail); letter-spacing: .08em; }
 .m8-grid-kicker { color: var(--m8-text-secondary); }
 .m8-grid-footer { display: flex; justify-content: space-between; gap: var(--m8-space-4); }

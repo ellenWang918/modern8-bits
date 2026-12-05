@@ -1,0 +1,49 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Tile.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Tile" intro="Present a short summary or a single destination in a repeatable surface.">
+  <GuideSection id="parts">
+    <ComponentParts name="Tile" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Tile" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Tile" of={Stories.OpenBrief} examples={[
+      { label: 'Link tile', of: Stories.LinkTile },
+      { label: 'Static tile', of: Stories.Static },
+    ]} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Tile" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Destination link</h3>
+        <GuideExample><Story of={Stories.LinkTile} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Static summary</h3>
+        <GuideExample><Story of={Stories.Static} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Provide href for an anchor or onClick for a native button. Omit both for a display tile. Keep icon decorative and description short so the tile can be read and activated as one unit.</p>
+    <GuideCode code={implementationExamples.Tile} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Tile properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

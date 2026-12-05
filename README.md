@@ -22,7 +22,7 @@ The first release targets one fixed theme with light and dark appearances, plus 
 ## What's included
 
 - **Foundations:** color, themes, typography, spacing, geometry, and motion.
-- **Components:** Button, Input, Checkbox, Badge, and Card.
+- **Components:** Button, Input, Textarea, Select, Checkbox, Radio, Badge, Card, Dropdown Menu, Dialog, Toggle, Tabs, Breadcrumb, List, Modal, Progress Bar, Search, Slider, Tile, and Skeleton Loading.
 - **Storybook:** component examples, controls, accessibility checks, and usage documentation.
 - **Design direction:** a neutral, adaptable base with pixel details used as a restrained accent.
 

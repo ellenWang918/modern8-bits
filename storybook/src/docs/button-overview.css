@@ -1,13 +1,3 @@
-.m8-button-guide :is(h1, h2)[id] { scroll-margin-top: var(--m8-space-6); }
-
-.m8-button-guide .m8-grid-toc .m8-grid-back-top {
-  display: grid;
-  padding: 0;
-  color: var(--m8-action-on-primary);
-}
-
-.m8-button-guide .m8-grid-toc .m8-grid-back-top:hover { color: var(--m8-text-primary); text-decoration: none; }
-
 .m8-button-preview {
   min-width: 0;
   margin-block: var(--m8-space-4);

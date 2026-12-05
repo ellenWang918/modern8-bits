@@ -54,7 +54,14 @@
 [data-loading] .m8-button__spinner { animation: m8-button-spin 800ms linear infinite; }
 @keyframes m8-button-spin { to { transform: rotate(1turn); } }
 
-.m8-button:focus-visible { outline: var(--m8-stroke-pixel) solid var(--m8-border-focus); outline-offset: 3px; }
+.m8-button:focus-visible {
+  outline: var(--m8-stroke-pixel) solid var(--m8-border-focus);
+  outline-offset: calc(-1 * var(--m8-stroke-pixel));
+}
+.m8-button--contained:focus-visible {
+  outline-color: var(--m8-action-on-primary);
+  outline-offset: calc(-1 * (var(--m8-stroke-pixel) + var(--m8-stroke-hairline)));
+}
 .m8-button--contained { background: var(--m8-action-primary); color: var(--m8-action-on-primary); }
 .m8-button--contained:hover:not(:disabled, [data-loading]) { background: var(--m8-action-primary-hover); }
 .m8-button--contained:active:not(:disabled, [data-loading]) { background: var(--m8-action-primary-pressed); }
@@ -68,7 +75,7 @@
 
 @media (forced-colors: none) {
   @supports (clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%)) {
-    /* Clip the paint so the native focus outline and hit area stay rectangular. */
+    /* Draw the stepped edge without changing the hit area. */
     .m8-button--pixel:not(:disabled, [data-presentation='low-fidelity'] *) {
       --m8-button-pixel-step: var(--m8-space-1);
       --m8-button-pixel-stroke: var(--m8-stroke-hairline);
@@ -120,6 +127,11 @@
         var(--m8-button-pixel-inner-step) var(--m8-button-pixel-stroke)
       );
     }
+
+    .m8-button--pixel:not(:disabled, [data-presentation='low-fidelity'] *):focus-visible {
+      --m8-button-pixel-stroke: var(--m8-stroke-pixel);
+      outline: none;
+    }
   }
 }
 
@@ -127,6 +139,9 @@
 .m8-button:disabled { cursor: not-allowed; background: var(--m8-action-disabled-background); color: var(--m8-action-disabled-on-background); border-color: var(--m8-border-default); box-shadow: none; }
 
 [data-presentation='low-fidelity'] .m8-button[data-loading] .m8-button__spinner { animation: none; }
+@media (forced-colors: active) {
+  .m8-button:focus-visible { outline-color: Highlight; }
+}
 @media (prefers-reduced-motion: reduce) {
   .m8-button[data-loading] .m8-button__spinner { animation: none; }
 }

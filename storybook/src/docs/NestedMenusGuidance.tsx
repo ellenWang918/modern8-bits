@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from 'react'
+import { Select } from '../components'
 import { NestedMenusDemo } from './NestedMenusDemo'
 import '../foundations/grid.css'
 import './nested-menus.css'
@@ -65,19 +66,15 @@ export function NestedMenusGuidance() {
               <p>Hover over the middle of <strong>Export</strong>, then move diagonally towards <strong>PNG</strong>. Turn off the safe triangle and try the same path again.</p>
             </div>
             <div className="m8-grid-explorer">
-              <div className="m8-grid-controls m8-nested-menus-modes">
-                <label>Appearance
-                  <select value={theme} onChange={event => setTheme(event.target.value === 'dark' ? 'dark' : 'light')}>
-                    <option value="light">Light</option>
-                    <option value="dark">Dark</option>
-                  </select>
-                </label>
-                <label>Presentation
-                  <select value={presentation} onChange={event => setPresentation(event.target.value === 'low-fidelity' ? 'low-fidelity' : 'default')}>
-                    <option value="default">Default</option>
-                    <option value="low-fidelity">Low-fidelity</option>
-                  </select>
-                </label>
+              <div className="m8-nested-menus-modes">
+                <Select label="Appearance" value={theme} onChange={event => setTheme(event.target.value === 'dark' ? 'dark' : 'light')}>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </Select>
+                <Select label="Presentation" value={presentation} onChange={event => setPresentation(event.target.value === 'low-fidelity' ? 'low-fidelity' : 'default')}>
+                  <option value="default">Default</option>
+                  <option value="low-fidelity">Low-fidelity</option>
+                </Select>
               </div>
               <NestedMenusDemo />
             </div>

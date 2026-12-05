@@ -1,0 +1,37 @@
+.m8-dialog {
+  inline-size: min(32rem, calc(100% - 2 * var(--m8-layout-gutter)));
+  max-block-size: calc(100% - 2 * var(--m8-layout-gutter));
+  padding: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border: var(--m8-stroke-hairline) solid var(--m8-elevation-border);
+  border-radius: var(--m8-presentation-radius-card, var(--m8-radius-medium));
+  background: var(--m8-elevation-surface-overlay);
+  box-shadow: var(--m8-elevation-shadow-overlay);
+  color: var(--m8-text-primary);
+  font-family: var(--m8-presentation-font-interface);
+}
+
+.m8-dialog::backdrop { background: var(--m8-elevation-scrim); }
+.m8-dialog:focus-visible {
+  outline: var(--m8-stroke-pixel) solid var(--m8-border-focus);
+  outline-offset: calc(-1 * var(--m8-stroke-pixel));
+}
+.m8-dialog__content { display: grid; gap: var(--m8-space-6); padding: var(--m8-space-6); }
+.m8-dialog__content h2 { margin: 0; font: 500 24px/1.25 var(--m8-presentation-font-display); }
+.m8-dialog__content header p { margin: var(--m8-space-2) 0 0; color: var(--m8-text-secondary); }
+.m8-dialog__footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--m8-space-3); }
+
+[data-presentation='low-fidelity'] .m8-dialog {
+  border-color: var(--m8-border-strong);
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .m8-dialog:focus-visible { outline-color: Highlight; }
+}
+
+@media (max-width: 420px) {
+  .m8-dialog__footer { flex-direction: column; }
+  .m8-dialog__footer > button { inline-size: 100%; }
+}

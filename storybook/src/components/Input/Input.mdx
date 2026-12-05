@@ -1,0 +1,48 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Input.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Input" intro="Collect one short value, such as a name, email address, or amount.">
+  <GuideSection id="parts">
+    <ComponentParts name="Input" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Input" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Input" of={Stories.ProjectName} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Input" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Invalid entry</h3>
+        <GuideExample><Story of={Stories.Error} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable field</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Use the native input type that fits the data. Date inputs submit YYYY-MM-DD values. Number inputs support min and step. Placeholders can show an example format alongside the visible label.</p>
+    <p>The React field uses a 44px minimum height. Smaller and larger field sizes are available in Figma.</p>
+    <GuideCode code={implementationExamples.Input} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Input properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

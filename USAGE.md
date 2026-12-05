@@ -39,22 +39,40 @@ Set `data-presentation="low-fidelity"` for structural prototypes. Put both attri
 
 For a new project, download the starter from the public Storybook's Start Project page, extract it, run `npm install`, then `npm run dev`. The starter includes the current source, styles, Google Fonts imports with system fallbacks, and selection examples. Run `npm run build` before sharing. Maintainers regenerate the archive with `python scripts/build-starter.py` after changing the shipped library.
 
-Completion: imports resolve, all six component families are available, and both attributes reach the intended components.
+Completion: imports resolve, the components are available, and both attributes reach the intended components.
 
 ## Choose by purpose
 
 | Component | Use | Implemented choices |
 | --- | --- | --- |
 | Button | Trigger an action | Contained, outline, ghost or pixel. Three sizes, optional leading or trailing icons, icon-only, loading and disabled. |
-| Input | Enter text | label, hint, error, disabled, normal HTML input attributes; authored medium 44px size |
+| Input | Enter a short value | Visible label, hint, error, disabled, native input attributes, 44px minimum height |
+| Textarea | Enter a multiline response | The same field guidance and validation as Input, native textarea attributes, vertical resize |
+| Select | Choose one form value from a list | Native select and option elements, visible label, hint, error, disabled |
 | Checkbox | Select a binary option | label, description, error, disabled, controlled or uncontrolled checked state; medium 20px box |
 | Radio | Choose one option in a group | label, description, error, disabled, native radio attributes; share a name and use distinct values |
 | Badge | Show a short label | neutral, strong, pixel |
 | Card | Group related content | title, eyebrow, footer, default or pixel |
+| Dropdown Menu | Open a short list of commands | Labeled trigger, flat list of items, keyboard navigation, item-level disabled state |
+| Dialog | Ask for a decision in a modal | Controlled open state, title, description, content, footer, optional initial focus |
+| Toggle | Apply an on or off setting immediately | Native switch semantics, visible label and state, optional description and disabled state |
+| Tabs | Switch between views on one page | Horizontal tab list, keyboard navigation, labelled panels, controlled or uncontrolled selection |
+| Breadcrumb | Show the current page and its parents | Parent links, wrapping trail, current page text |
+| List | Show related items in reading order | Bulleted, numbered, and row variants with optional artwork, description, and trailing content |
+| Modal | Complete a short task on a focused surface | Same native modal and API as Dialog |
+| Progress Bar | Show how far an operation has advanced | Percentage or an unknown-duration state, visible operation label |
+| Search | Enter and clear a query | Named input, hint and error, labelled clear action, controlled or uncontrolled query |
+| Slider | Adjust one numeric value | Native range input, labelled value and limits, configurable step |
+| Tile | Open one destination or show a short summary | Static surface, link, or button with optional artwork and description |
+| Skeleton | Reserve space while content loads | Composable line, block, and circle placeholders |
 
 Use visible labels for fields and clear action verbs for buttons. A placeholder supports a label; it does not replace one. Error props link explicit messages to their input. A disabled control needs explanatory nearby copy when the reason is not obvious.
 
 For single category selection, group Radio options in a fieldset with a legend; native arrow keys move and select. For multiple categories, group Checkbox options; Tab moves and Space toggles. Associate any group error with every affected control, and retain explicit selected marks in all modes. The Category Selection pattern demonstrates group validation and in-memory results.
+
+Use Select for one value from a longer list, and Dropdown Menu for commands such as Rename or Archive. Give menu items stable IDs, a visible label, and an onSelect handler. Dialog uses native modal focus and Escape handling. Keep its trigger mounted so focus can return on close. Try these controls together in the [Edit project workflow](http://localhost:6006/?path=/story/pattern-edit-project--workflow).
+
+Use Toggle for settings that take effect immediately. Use Tabs for ready-to-display views on the same page and Breadcrumb for moving up the page hierarchy. For a search, the application supplies the results and status announcements. Use Progress Bar for operation progress and Skeleton when loading content with a known layout. Set `aria-busy` on the region the skeleton represents and announce loading outside that region.
 
 Input supports native `type="date"` and `type="number"`, including `required`, `min` and `step`. Date values use YYYY-MM-DD. Number fields do not format currencies; label the currency explicitly and handle locale display and decimal-safe calculations separately. No custom date picker or receipt upload API is available.
 
@@ -69,6 +87,8 @@ Use Carbon Icons for interface actions, navigation, and status. Import `CarbonIc
 Completion: every used prop exists in the component's TypeScript definition and every interactive control has an accessible name.
 
 ## Apply shared rules
+
+Keep focus visible at the control edge. Use an inset colour that contrasts with filled controls, and keep errors and selections recognisable while the control has focus.
 
 Use semantic colours such as `background/canvas`, `text/primary`, `border/focus`, and `action/primary`; CSS maps `/` to `-` with `--m8-`. Status containers use paired `status/*` and `status/on-*`; inline messages use `status/*/text`. Keep status wording explicit in both presentations, because low-fidelity intentionally removes hue differences.
 

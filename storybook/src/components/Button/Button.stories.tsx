@@ -4,9 +4,10 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test'
 import { Card } from '../Card/Card'
 import { Input } from '../Input/Input'
 import { CarbonIcon } from '../Icon/CarbonIcon'
-import { Button } from './Button'
+import { Button, type ButtonProps } from './Button'
 import { ButtonGroupsExample } from '../../docs/ButtonGroupsExample'
 import '../../docs/button-overview.css'
+import '../../docs/try-it-layout.css'
 
 const meta = {
   title: 'Component/Button',
@@ -28,9 +29,7 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const actionRow = { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 'var(--m8-space-3)' } as const
-
-function ProjectDetailsExample() {
+function ProjectDetailsExample({ variant, size }: Pick<ButtonProps, 'variant' | 'size'>) {
   const [savedName, setSavedName] = useState('Website refresh')
   const [name, setName] = useState(savedName)
   const [attempted, setAttempted] = useState(false)
@@ -71,21 +70,22 @@ function ProjectDetailsExample() {
 
   return (
     <Card title="Project details" style={{ inlineSize: '100%', maxInlineSize: '32rem' }}>
-      <form onSubmit={save} style={{ display: 'grid', gap: 'var(--m8-space-4)' }}>
+      <form className="m8-try-it-form" onSubmit={save}>
         <Input label="Project name" value={name} onChange={event => setName(event.target.value)} error={error} readOnly={loading} />
-        <div style={actionRow}>
-          <Button type="submit" size="medium" loading={loading} loadingLabel="Saving…">Save changes</Button>
-          <Button variant="outline" size="medium" onClick={cancel} disabled={loading}>Cancel</Button>
-          <Button variant="ghost" size="medium" onClick={() => setStatus(`Preview · ${name.trim() || 'Untitled project'}`)} disabled={loading}>Preview</Button>
+        <div className="m8-try-it-form__actions">
+          <Button type="submit" variant={variant} size={size} loading={loading} loadingLabel="Saving…">Save changes</Button>
+          <Button variant="outline" size={size} onClick={cancel} disabled={loading}>Cancel</Button>
+          <Button variant="ghost" size={size} onClick={() => setStatus(`Preview · ${name.trim() || 'Untitled project'}`)} disabled={loading}>Preview</Button>
         </div>
-        <div role="status" style={{ minBlockSize: '1.5em' }}>{status}</div>
+        <div className="m8-try-it-status" role="status">{status}</div>
       </form>
     </Card>
   )
 }
 
 export const ActionHierarchy: Story = {
-  render: () => <ProjectDetailsExample />,
+  args: { size: 'medium' },
+  render: ({ variant, size }) => <ProjectDetailsExample variant={variant} size={size} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const input = canvas.getByRole('textbox', { name: 'Project name' })
@@ -97,9 +97,10 @@ export const ActionHierarchy: Story = {
     await userEvent.type(input, 'Button review')
     await userEvent.tab()
     await expect(save).toHaveFocus()
+    await expect(getComputedStyle(save).outlineOffset).toBe('-3px')
     const idleWidth = save.getBoundingClientRect().width
     await userEvent.keyboard('{Enter}')
-    const pending = canvas.getByRole('button', { name: 'Saving…' })
+    const pending = await canvas.findByRole('button', { name: 'Saving…' })
     await expect(pending).toHaveFocus()
     await expect(pending).toHaveAttribute('aria-busy', 'true')
     await expect(pending).toHaveAttribute('aria-disabled', 'true')

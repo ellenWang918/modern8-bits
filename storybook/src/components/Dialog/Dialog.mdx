@@ -1,0 +1,37 @@
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Dialog.stories'
+import { ComponentGuide, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Dialog" intro="Pause the current task to ask for a decision or a short follow-up.">
+  <GuideSection id="parts">
+    <ComponentParts name="Dialog" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Dialog" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Dialog" of={Stories.ConfirmArchive} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Dialog" />
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Use open and onOpenChange to control the modal. The callback receives false when the browser requests dismissal. Close after an action by updating open. Pass initialFocusRef when the default first focusable element is unsuitable.</p>
+    <GuideCode code={implementationExamples.Dialog} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Dialog properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

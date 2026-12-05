@@ -1,143 +1,98 @@
 import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
 import * as ButtonStories from './Button.stories'
-import { Button } from './Button'
-import '../../foundations/grid.css'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { ComponentGuide, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
 import '../../docs/button-overview.css'
 
 <Meta of={ButtonStories} name="Overview" />
 
-<main className="m8-grid-guide m8-button-guide sb-unstyled">
-  <header className="m8-grid-header">
-    <div className="m8-grid-header__content">
-      <h1 id="button-overview" tabIndex={-1}>Button</h1>
-      <p>Show what someone can do and make the next step clear.</p>
+<ComponentGuide title="Button" intro="Show what someone can do and make the next step clear." headingId="button-overview">
+  <GuideSection id="button-style" title="Choose a style" tab="specs">
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Contained</h3>
+        <p>Use for the main action, such as saving a form.</p>
+        <div className="m8-button-preview"><Story of={ButtonStories.Contained} inline /></div>
+      </article>
+      <article>
+        <h3>Outline</h3>
+        <p>Use for a visible alternative, like Cancel next to Save changes.</p>
+        <div className="m8-button-preview"><Story of={ButtonStories.Outline} inline /></div>
+      </article>
+      <article>
+        <h3>Ghost</h3>
+        <p>Use for a supporting action, like previewing a draft.</p>
+        <div className="m8-button-preview"><Story of={ButtonStories.Ghost} inline /></div>
+      </article>
+      <article>
+        <h3>Pixel</h3>
+        <p>A thin outline with stepped corners for an occasional 8-bit accent.</p>
+        <div className="m8-button-preview"><Story of={ButtonStories.Pixel} inline /></div>
+      </article>
     </div>
-  </header>
+  </GuideSection>
 
-  <div className="m8-grid-body">
-    <nav className="m8-grid-toc" aria-label="Button overview sections">
-      <h2>On this page</h2>
-      <div className="m8-grid-toc__links">
-        <a href="#button-style">Choose a style</a>
-        <a href="#button-example">Try it in a form</a>
-        <a href="#button-groups">Button groups</a>
-        <a href="#button-size-icons">Sizes</a>
-        <a href="#button-icons">Icons</a>
-        <a href="#button-feedback">Loading and unavailable actions</a>
-        <a href="#button-implementation">For developers</a>
+  <GuideSection id="button-parts" title="Parts" tab="specs">
+    <ComponentParts name="Button" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Button" />
+  </GuideSection>
+
+  <GuideSection id="button-example" title="Playground" tab="overview">
+    <GuidePlayground name="Button" of={ButtonStories.ActionHierarchy} />
+  </GuideSection>
+
+  <GuideSection id="button-groups" title="Button groups" tab="specs">
+    <p>Group actions that affect the same thing. Use at most one Contained button, give buttons the same height, and leave 12 px between them.</p>
+    <p>On narrow, touch-first web layouts, use 48 px buttons. Stack form and dialog actions when labels need more room, keeping the same reading and keyboard order.</p>
+    <div className="m8-button-specimens"><Story of={ButtonStories.ButtonGroups} inline /></div>
+    <p><strong>Multi-step flows.</strong> Put Back at the start and Continue at the end. If a mobile footer stays in view while scrolling, allow for the safe area and reserve room below the content.</p>
+    <p><strong>Native apps.</strong> Follow the host platform’s conventions for dialog action order and touch targets.</p>
+  </GuideSection>
+
+  <GuideSection id="button-size-icons" title="Sizes" tab="specs">
+    <p>Give compact buttons room around them. On narrow screens, let long labels wrap and keep related actions in reading order.</p>
+    <div className="m8-button-specimens"><Story of={ButtonStories.Sizes} inline /></div>
+  </GuideSection>
+
+  <GuideSection id="button-icons" title="Icons" tab="specs">
+    <p>Button examples use Carbon icons. <a href="./?path=/docs/foundation-icons--docs" target="_top">See the Icons foundation.</a></p>
+    <div className="m8-button-specimens">
+      <Story of={ButtonStories.WithIcons} inline />
+      <Story of={ButtonStories.IconOnly} inline />
+    </div>
+  </GuideSection>
+
+  <GuideSection id="button-feedback" title="States and behaviour" tab="specs">
+    <GuideStates name="Button" labelledBy="button-feedback" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Loading</h3>
+        <div className="m8-button-preview"><Story of={ButtonStories.Loading} inline /></div>
+      </article>
+      <article>
+        <h3>Unavailable action</h3>
+        <div className="m8-button-preview"><Story of={ButtonStories.Disable} inline /></div>
+      </article>
+    </div>
+  </GuideSection>
+
+  <GuideSection id="button-implementation" title="For developers" tab="development">
+    <p>Use <code>type="submit"</code> for form submission. Pass <code>leadingIcon</code> or <code>trailingIcon</code> for a decorative icon. For <code>iconOnly</code>, supply an icon and an accessible name.</p>
+    <p>Pass loading state from the first render so Button can reserve room for both labels. In the parent form, guard submission while a save is pending and announce the result in a status region.</p>
+    <GuideCode code={implementationExamples.Button} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Button properties" tabIndex={0}>
+        <ArgTypes of={ButtonStories} />
       </div>
-      <a className="m8-grid-back-top" href="#button-overview" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
-    </nav>
-
-    <div className="m8-grid-content">
-      <section className="m8-grid-section" aria-labelledby="button-style">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-style" tabIndex={-1}>Choose a style</h2>
-          <p>Give each form or dialog one clear main action. Use short labels that say what happens, like “Save changes” or “Add item”. Use a link when someone is going to another page.</p>
-        </div>
-        <div className="m8-grid-two-up">
-          <article>
-            <h3>Contained</h3>
-            <p>Use for the main action, such as saving a form.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Contained} inline /></div>
-          </article>
-          <article>
-            <h3>Outline</h3>
-            <p>Use for a visible alternative, like Cancel next to Save changes.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Outline} inline /></div>
-          </article>
-          <article>
-            <h3>Ghost</h3>
-            <p>Use for a supporting action, like previewing a draft.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Ghost} inline /></div>
-          </article>
-          <article>
-            <h3>Pixel</h3>
-            <p>A thin outline with stepped corners for an occasional 8-bit accent.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Pixel} inline /></div>
-          </article>
-        </div>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-example">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-example" tabIndex={-1}>Try it in a form</h2>
-          <p>Change the project name, then try Save changes, Cancel, or Preview. Clear the field and try saving to see what happens when the name is missing.</p>
-        </div>
-        <div className="m8-button-preview"><Story of={ButtonStories.ActionHierarchy} inline /></div>
-        <p className="m8-grid-caption">Use the Storybook toolbar to compare the example in light, dark, and Low-fidelity. The form resets when you leave the page.</p>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-groups">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-groups" tabIndex={-1}>Button groups</h2>
-          <p>Group actions that affect the same thing. Use at most one Contained button, give buttons the same height, and leave 12 px between them.</p>
-          <p>On narrow, touch-first web layouts, use 48 px buttons. Stack form and dialog actions when labels need more room, keeping the same reading and keyboard order.</p>
-        </div>
-        <div className="m8-button-specimens"><Story of={ButtonStories.ButtonGroups} inline /></div>
-        <p><strong>Multi-step flows.</strong> Put Back at the start and Continue at the end. If a mobile footer stays in view while scrolling, allow for the safe area and reserve room below the content.</p>
-        <p><strong>Native apps.</strong> Follow the host platform’s conventions for dialog action order and touch targets.</p>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-size-icons">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-size-icons" tabIndex={-1}>Sizes</h2>
-          <p>Give compact buttons room around them. On narrow screens, let long labels wrap and keep related actions in reading order.</p>
-        </div>
-        <div className="m8-button-specimens"><Story of={ButtonStories.Sizes} inline /></div>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-icons">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-icons" tabIndex={-1}>Icons</h2>
-          <p>Button examples use Carbon icons. <a href="./?path=/docs/foundation-icons--docs" target="_top">See the Icons foundation.</a></p>
-        </div>
-        <div className="m8-button-specimens">
-          <Story of={ButtonStories.WithIcons} inline />
-          <Story of={ButtonStories.IconOnly} inline />
-        </div>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-feedback">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-feedback" tabIndex={-1}>Loading and unavailable actions</h2>
-        </div>
-        <div className="m8-grid-two-up">
-          <article>
-            <h3>Show when work is underway</h3>
-            <p>Change the label to something specific like “Saving…”. Keep the button in place and prevent the action from running again while it’s busy.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Loading} inline /></div>
-          </article>
-          <article>
-            <h3>Explain what someone can do</h3>
-            <p>When a person can fix a form error, let them submit and show what to correct. When an action is unavailable, explain why nearby if the reason is unclear.</p>
-            <div className="m8-button-preview"><Story of={ButtonStories.Disable} inline /></div>
-          </article>
-        </div>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="button-implementation">
-        <div className="m8-grid-section__heading">
-          <h2 id="button-implementation" tabIndex={-1}>For developers</h2>
-        </div>
-        <details>
-          <summary>React props and loading example</summary>
-          <p>Use <code>type="submit"</code> for form submission. Pass <code>leadingIcon</code> or <code>trailingIcon</code> for decorative icons. For <code>iconOnly</code>, supply an icon and an accessible name with <code>aria-label</code> or <code>aria-labelledby</code>.</p>
-          <p>Pass the loading state from the first render so the Button can reserve space for both labels. Guard the form’s submit handler while the request is pending and announce completion or errors in a status region.</p>
-          <pre><code>{`<Button
-  type="submit"
-  size="medium"
-  loading={isSaving}
-  loadingLabel="Saving…"
->
-  Save changes
-</Button>`}</code></pre>
-          <div className="m8-grid-table-wrap" role="region" aria-label="Button properties" tabIndex={0}>
-            <ArgTypes of={Button} />
-          </div>
-        </details>
-        <p><a href="./?path=/docs/foundation-alignment--docs" target="_top">See the Alignment foundation for icon placement.</a></p>
-      </section>
-    </div>
-  </div>
-</main>
+    </details>
+    <p><a href="./?path=/docs/foundation-alignment--docs" target="_top">See the Alignment foundation for icon placement.</a></p>
+  </GuideSection>
+</ComponentGuide>

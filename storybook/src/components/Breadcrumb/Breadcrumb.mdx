@@ -1,0 +1,42 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Breadcrumb.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Breadcrumb" intro="Show where a page sits and provide a route back to its parents.">
+  <GuideSection id="parts">
+    <ComponentParts name="Breadcrumb" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Breadcrumb" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Breadcrumb" of={Stories.ProjectPath} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Breadcrumb" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Long page title</h3>
+        <GuideExample><Story of={Stories.LongLabels} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Provide ancestors in root-to-parent order with their real href values. Pass the current page separately. Set label when multiple breadcrumb navigations need distinct accessible names.</p>
+    <GuideCode code={implementationExamples.Breadcrumb} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Breadcrumb properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

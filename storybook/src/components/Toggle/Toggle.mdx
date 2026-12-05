@@ -1,0 +1,46 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Toggle.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Toggle" intro="Turn a setting on or off and apply the change immediately.">
+  <GuideSection id="parts">
+    <ComponentParts name="Toggle" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Toggle" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Toggle" of={Stories.NotificationSetting} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Toggle" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>On</h3>
+        <GuideExample><Story of={Stories.Enabled} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable setting</h3>
+        <GuideExample><Story of={Stories.Unavailable} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Use defaultChecked for an uncontrolled switch. Pass checked and onChange when the application owns the value. The native input works with labels, keyboard interaction, and form data.</p>
+    <GuideCode code={implementationExamples.Toggle} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Toggle properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

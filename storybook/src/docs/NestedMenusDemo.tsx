@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
+import { CarbonIcon, Checkbox } from '../components'
+import '../components/DropdownMenu/dropdown-menu.css'
 
 type Point = { x: number; y: number }
 type Triangle = [origin: Point, top: Point, bottom: Point]
@@ -89,8 +91,8 @@ export function NestedMenusDemo() {
   return (
     <>
       <div className="m8-nested-menus-options" role="group" aria-label="Safe triangle settings">
-        <label><input type="checkbox" checked={safeTriangle} onChange={event => setSafeTriangle(event.target.checked)} /> Use safe triangle</label>
-        <label><input type="checkbox" checked={showGuide} onChange={event => setShowGuide(event.target.checked)} /> Show triangle guide</label>
+        <Checkbox label="Use safe triangle" checked={safeTriangle} onChange={event => setSafeTriangle(event.target.checked)} />
+        <Checkbox label="Show triangle guide" checked={showGuide} onChange={event => setShowGuide(event.target.checked)} />
       </div>
 
       <div className="m8-nested-menus-frame">
@@ -111,10 +113,11 @@ export function NestedMenusDemo() {
             close()
           }}
         >
-          <div role="group" aria-label="File actions" className="m8-nested-menus-panel m8-elevation-surface" data-elevation="overlay">
+          <div role="group" aria-label="File actions" className="m8-nested-menus-panel m8-dropdown__surface">
             <button
               ref={trigger}
               type="button"
+              className="m8-dropdown__item"
               aria-expanded={Boolean(mode)}
               aria-controls={submenuId}
               onClick={() => {
@@ -125,14 +128,14 @@ export function NestedMenusDemo() {
                 }
               }}
             >
-              Export <span className="m8-nested-menus-chevron" aria-hidden="true" />
+              Export <span className="m8-nested-menus-chevron"><CarbonIcon name="chevronDown" /></span>
             </button>
-            <div ref={submenu} id={submenuId} role="group" aria-label="Export formats" className="m8-nested-menus-panel m8-nested-menus-submenu m8-elevation-surface" data-elevation="overlay" data-open={Boolean(mode)}>
-              {formats.map(format => <button key={format} type="button" onClick={() => activate(`${format} selected.`, true)}>{format}</button>)}
+            <div ref={submenu} id={submenuId} role="group" aria-label="Export formats" className="m8-nested-menus-panel m8-nested-menus-submenu m8-dropdown__surface" data-open={Boolean(mode)}>
+              {formats.map(format => <button key={format} type="button" className="m8-dropdown__item" onClick={() => activate(`${format} selected.`, true)}>{format}</button>)}
             </div>
-            <button type="button" onClick={() => activate('Duplicate selected.')}>Duplicate</button>
-            <button type="button" onClick={() => activate('Rename selected.')}>Rename</button>
-            <button type="button" onClick={() => activate('Archive selected.')}>Archive</button>
+            <button type="button" className="m8-dropdown__item" onClick={() => activate('Duplicate selected.')}>Duplicate</button>
+            <button type="button" className="m8-dropdown__item" onClick={() => activate('Rename selected.')}>Rename</button>
+            <button type="button" className="m8-dropdown__item" onClick={() => activate('Archive selected.')}>Archive</button>
           </div>
           {safeTriangle && showGuide && mode === 'hover' && guide && (
             <div aria-hidden="true" className="m8-nested-menus-triangle" style={{ clipPath: `polygon(${guide.map(({ x, y }) => `${x}px ${y}px`).join(', ')})` }} />

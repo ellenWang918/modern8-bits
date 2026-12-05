@@ -1,0 +1,36 @@
+import { ArgTypes, Meta } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Modal.stories'
+import { ComponentGuide, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Modal" intro="Give a short task or decision its own focused surface.">
+  <GuideSection id="parts">
+    <ComponentParts name="Dialog" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Modal" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Modal" of={Stories.EditProjectName} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Modal" />
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Modal and Dialog share the same native dialog implementation. Control visibility with open and onOpenChange. Keep the trigger mounted to restore focus on close. Use initialFocusRef to choose a different opening focus target.</p>
+    <GuideCode code={implementationExamples.Modal} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Modal properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

@@ -1,0 +1,42 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Search.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Search" intro="Help people find content by entering words or phrases.">
+  <GuideSection id="parts">
+    <ComponentParts name="Search" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Search" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Search" of={Stories.SearchProjects} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Search" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Unavailable search</h3>
+        <GuideExample><Story of={Stories.Unavailable} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Pair value with onValueChange for controlled search, or use defaultValue for a starting query. The field returns focus after clearing. The application owns results, submission, and result announcements.</p>
+    <GuideCode code={implementationExamples.Search} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Search properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

@@ -1,0 +1,44 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import * as Stories from './Tabs.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Tabs" intro="Switch between related views within the same page.">
+  <GuideSection id="parts">
+    <ComponentParts name="Tabs" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Tabs" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Tabs" of={Stories.ProjectViews} examples={[
+      { label: 'Disabled tab', of: Stories.UnavailableTab },
+    ]} />
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Tabs" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Unavailable tab</h3>
+        <GuideExample><Story of={Stories.UnavailableTab} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Give each item a stable id, short label, and panel content. Use defaultValue to set the starting tab or pair value with onValueChange for controlled selection. Disabled items are skipped by the keyboard.</p>
+    <GuideCode code={implementationExamples.Tabs} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Tabs properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

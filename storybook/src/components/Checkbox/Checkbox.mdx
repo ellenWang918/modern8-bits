@@ -1,0 +1,48 @@
+import { ArgTypes, Meta, Story } from '@storybook/addon-docs/blocks'
+import { GuideRules, GuideStates } from '../../docs/GuideContent'
+import { GuideCode } from '../../docs/GuideCode'
+import { implementationExamples } from '../../docs/implementation-examples'
+import * as Stories from './Checkbox.stories'
+import { ComponentGuide, GuideExample, GuideSection } from '../../docs/ComponentGuide'
+import { GuidePlayground } from '../../docs/GuidePlayground'
+import { ComponentParts } from '../../docs/ComponentParts'
+
+<Meta of={Stories} name="Overview" />
+
+<ComponentGuide title="Checkbox" intro="Turn an option on or off, or choose several options in a group.">
+  <GuideSection id="parts">
+    <ComponentParts name="Checkbox" />
+  </GuideSection>
+
+  <GuideSection id="guidelines">
+    <GuideRules name="Checkbox" />
+  </GuideSection>
+  <GuideSection id="example">
+    <GuidePlayground name="Checkbox" of={Stories.ProjectUpdates} />
+    <p>See it in the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a>.</p>
+  </GuideSection>
+  <GuideSection id="states">
+    <GuideStates name="Checkbox" />
+    <div className="m8-grid-two-up">
+      <article>
+        <h3>Invalid choice</h3>
+        <GuideExample><Story of={Stories.Error} inline /></GuideExample>
+      </article>
+      <article>
+        <h3>Unavailable choice</h3>
+        <GuideExample><Story of={Stories.Disabled} inline /></GuideExample>
+      </article>
+    </div>
+  </GuideSection>
+  <GuideSection id="implementation">
+    <p>Group related choices in a fieldset with a legend. Use defaultChecked for an initial choice or checked and onChange when the form owns the value.</p>
+    <p>The React component supports checked and unchecked states. The Figma library also shows an indeterminate state.</p>
+    <GuideCode code={implementationExamples.Checkbox} />
+    <details>
+      <summary>React props</summary>
+      <div className="m8-grid-table-wrap" role="region" aria-label="Checkbox properties" tabIndex={0}>
+        <ArgTypes of={Stories} />
+      </div>
+    </details>
+  </GuideSection>
+</ComponentGuide>

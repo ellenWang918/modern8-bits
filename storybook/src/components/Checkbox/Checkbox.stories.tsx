@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { Checkbox } from './Checkbox'
+import '../../docs/try-it-layout.css'
 
 const meta = {
   title: 'Component/Checkbox',
   component: Checkbox,
-  tags: ['autodocs'],
   args: { label: 'Send me product updates', description: 'You can change this any time.' },
   argTypes: { onChange: { control: false }, onBlur: { control: false }, onFocus: { control: false } },
 } satisfies Meta<typeof Checkbox>
@@ -17,6 +17,15 @@ export const Unchecked: Story = {}
 export const Checked: Story = { args: { defaultChecked: true } }
 export const Error: Story = { args: { error: 'Please choose whether to receive updates.', description: undefined } }
 export const Disabled: Story = { args: { disabled: true } }
+export const ProjectUpdates: Story = {
+  render: ({ disabled, error }) => (
+    <fieldset className="m8-try-it-choices">
+      <legend>What to include in project updates</legend>
+      <Checkbox label="Project notes" name="updates" value="notes" defaultChecked disabled={disabled} error={error} />
+      <Checkbox label="Milestones" name="updates" value="milestones" />
+    </fieldset>
+  ),
+}
 
 export const ComposedDescriptions: Story = {
   render: (args) => (

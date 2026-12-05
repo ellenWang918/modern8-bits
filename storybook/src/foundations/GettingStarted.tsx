@@ -56,7 +56,7 @@ export function GettingStarted() {
         <h2 id="building-title">Build with the available pieces</h2>
         <ol>
           <li>Choose presentation and appearance before adding components.</li>
-          <li>Use Button for actions, Input for text entry, Radio for one choice, Checkbox for several choices, Badge for short labels, and Card for grouped content.</li>
+          <li>Choose a component by its job. Try the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a> for fields, selection controls, status labels, menus, and confirmation.</li>
           <li>Use semantic colours and the shared spacing and typography roles from <a href="./?path=/docs/foundation-design-token--docs" target="_top">Design Token</a>.</li>
           <li>Review keyboard focus, error messages, disabled states, and narrow layouts before sharing.</li>
         </ol>

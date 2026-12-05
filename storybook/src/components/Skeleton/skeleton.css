@@ -1,0 +1,5 @@
+.m8-skeleton { display: block; min-inline-size: 0; max-inline-size: 100%; background: var(--m8-background-subtle); }
+.m8-skeleton[data-shape=line] { inline-size: 100%; block-size: var(--m8-space-4); }
+.m8-skeleton[data-shape=block] { inline-size: 100%; block-size: var(--m8-space-12); }
+.m8-skeleton[data-shape=circle] { inline-size: var(--m8-space-8); aspect-ratio: 1; border-radius: var(--m8-radius-full); }
+@media (forced-colors: active) { .m8-skeleton { border: var(--m8-stroke-hairline) solid GrayText; } }

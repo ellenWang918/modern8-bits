@@ -16,7 +16,7 @@ def version(name):
 with tempfile.TemporaryDirectory(prefix='modern8-starter-') as folder:
     target = Path(folder)
     for section in ['components', 'styles', 'patterns']:
-        shutil.copytree(storybook / 'src' / section, target / 'src' / section, ignore=shutil.ignore_patterns('*.stories.tsx', '*.test.*'))
+        shutil.copytree(storybook / 'src' / section, target / 'src' / section, ignore=shutil.ignore_patterns('*.stories.tsx', '*.test.*', '*.mdx'))
     shutil.copyfile(root / 'USAGE.md', target / 'USAGE.md')
     notices = target / 'public' / 'notices'
     notices.mkdir(parents=True, exist_ok=True)

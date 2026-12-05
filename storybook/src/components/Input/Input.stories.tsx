@@ -1,11 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Input } from './Input'
 
 const meta = {
   title: 'Component/Input',
   component: Input,
-  tags: ['autodocs'],
   parameters: { docs: { description: { component: 'Keep field boundaries, labels, and hints on consistent layout anchors. With multiline labels, align supporting content to the first line. Follow the [Alignment foundation](./?path=/docs/foundation-alignment--docs); preserve the field’s focus ring and hit area when refining visible content.' } } },
   args: { label: 'Email address', placeholder: 'you@example.com', hint: 'We’ll only use this for your account.' },
   argTypes: {
@@ -20,6 +19,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+export const ProjectName: Story = { args: { label: 'Project name', name: 'projectName', placeholder: undefined, defaultValue: 'Website refresh', hint: 'Choose a name your team can recognise.' } }
 export const WithValue: Story = { args: { defaultValue: 'hello@modern8bits.design' } }
 export const Error: Story = { args: { error: 'Enter a valid email address.', hint: undefined, defaultValue: 'not-an-email' } }
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'hello@modern8bits.design', hint: undefined } }
@@ -67,11 +67,12 @@ export const ComposedDescriptions: Story = {
         await userEvent.click(input)
         await userEvent.type(input, 'person@example.com')
         await expect(input).toHaveValue('person@example.com')
+        await expect(getComputedStyle(input).outlineOffset).toBe('-2px')
         await userEvent.unhover(input)
-        const style = getComputedStyle(input)
-        await expect(style.borderTopColor).toBe(theme === 'light' ? 'rgb(102, 102, 102)' : 'rgb(163, 163, 163)')
         await userEvent.tab()
         await expect(invalid).toHaveFocus()
+        await expect(getComputedStyle(invalid).outlineOffset).toBe('-2px')
+        await waitFor(() => expect(getComputedStyle(input).borderTopColor).toBe(theme === 'light' ? 'rgb(102, 102, 102)' : 'rgb(163, 163, 163)'))
       }
     }
   },
