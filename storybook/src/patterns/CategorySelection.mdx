@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
+import { CategorySelection } from './CategorySelection'
+import * as Stories from './CategorySelection.stories'
+
+<Meta of={Stories} />
+
+<GuideArticle title="Category selection" intro="Choose one category with Radio or several with Checkbox." pattern="quatrefoil">
+
+<DocSection id="example" title="Interactive example">
+  <CategorySelection />
+</DocSection>
+
+<DocSection id="guidelines" title="Choosing and validating categories">
+
+Give each group a visible label and show validation when someone saves without the required selection. Use Badge to display category information.
+
+<a href="./?path=/story/pattern-category-selection--all-modes" target="_top">Compare both forms in all four modes</a>
+
+</DocSection>
+
+</GuideArticle>

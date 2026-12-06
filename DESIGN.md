@@ -6,7 +6,7 @@ modern8-bits is a cross-industry design system that pairs clean, contemporary in
 
 The system aims to support products across industries through neutral, reusable foundations. Prioritize people building responsive web products with coding agents, including those without design skills. The first release uses one fixed theme; industry presets and product-level theme customization are deferred.
 
-Figma is the authoring source; CSS is synchronized manually. The values below include design intent and existing code conventions that are being reconciled with Figma. See the [verified inventory](.scratch/foundations-first-release/figma-inventory.md) before treating names or values as aligned across tools.
+Figma is the authoring source for design decisions. The CSS is synchronized manually. Check [Design Token](https://modern8-bits-up.vercel.app/?path=/docs/foundation-design-token--docs) for supported mappings and Figma-to-code differences.
 
 ## Design principles
 
@@ -216,7 +216,7 @@ Use state suffixes consistently when a token is state-specific: `hover`, `presse
 
 The system borrows Carbon's role-based tokens, theme mapping, neutral surface layering, responsive grid principles, and purposeful motion guidance. It adapts those ideas for a flexible, editorial 8-bit visual language rather than reproducing Carbon's brand palette or component styling.
 
-`ibm.design.md` is a structural reference for documenting tokens and components. The `DESIGN.md` format combines machine-readable token front matter with human-readable guidance; this README is the plain-text foundation guide for modern8-bits.
+This document uses the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) to pair token definitions with foundation guidance.
 
 ## Implementation
 

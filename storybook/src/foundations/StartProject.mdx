@@ -1,10 +1,11 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
 
 <Meta title="Get started/Start Project" />
 
-# Start a project
+<GuideArticle title="Start a project" intro="Download a small React starter that includes the current components, tokens, typography, and selection examples. No package name or design expertise is required." pattern="steps">
 
-Download a small React starter that includes the current components, tokens, typography, and selection examples. No package name or design expertise is required.
+<DocSection id="download-and-run" title="Download and run">
 
 1. <a href="./modern8-bits-starter.zip" download>Download the starter ZIP</a> and extract it to a new folder.
 2. Install Node.js 22 or newer if it is not already available.
@@ -20,10 +21,16 @@ npm run dev
 
 The starter contains source files you own and can edit. It uses Google Fonts with system fallbacks; loading those fonts requires internet access. Examples use in-memory state, which resets on refresh. Run `npm run build` before sharing your changes.
 
-## Find the right piece
+</DocSection>
+
+<DocSection id="find-the-right-piece" title="Find the right piece">
 
 - Input supports native date and number fields; it does not implement a custom date picker or currency formatting.
 - Radio uses native single-selection behavior. Checkbox supports independent choices.
 - <a href="./?path=/docs/pattern-category-selection--docs" target="_top">Category selection examples</a> show group validation and keyboard behavior.
 - <a href="./USAGE.md" target="_blank" rel="noreferrer">Read the usage guide</a> or <a href="https://github.com/ellenWang918/modern8-bits" target="_blank" rel="noreferrer">browse the repository</a>.
 - <a href="./?path=/docs/get-started-getting-started--docs" target="_top">Getting Started</a> demonstrates presentation switching; <a href="./?path=/docs/foundation-design-token--docs" target="_top">Design Token</a> documents the definitions.
+
+</DocSection>
+
+</GuideArticle>

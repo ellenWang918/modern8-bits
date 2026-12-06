@@ -1,30 +1,17 @@
-import { useId, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '../components/Button/Button'
 import { devices, gridFor, gridRules, references, type Device, type DeviceProfile } from './grid.data'
 import { safeAreaExample, webGridExample } from './grid.examples'
 import { scenarioPolicy, type ColumnChoice, type GridScenario } from './grid.columns'
 import { viewportGroups } from './grid.viewports'
-import './grid.css'
+import { GuideAnchor, GuideBackToTop, GuideBody, GuideNavigation, GuidePage } from '../docs/GuidePage'
 
 const chapters = [['anatomy', 'Anatomy'], ['responsive', 'Web grid'], ['patterns', 'Patterns'], ['safe-areas', 'Mobile & safe areas'], ['implementation', 'Implementation'], ['extend', 'Add devices'], ['references', 'References']]
 type GridStyle = CSSProperties & { '--grid-columns': number; '--grid-gap': string; '--grid-margin': string }
 
-function scrollToSection(event: MouseEvent<HTMLAnchorElement>, id: string) {
-  event.preventDefault()
-  const section = event.currentTarget.closest('.m8-grid-guide')?.querySelector<HTMLElement>(`#${id}`)
-  section?.scrollIntoView({ block: 'start', behavior: 'instant' })
-  section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
-}
-
-function scrollToTop(event: MouseEvent<HTMLButtonElement>) {
-  const heading = event.currentTarget.closest('.m8-grid-guide')?.querySelector<HTMLElement>('h1')
-  heading?.closest('header')?.scrollIntoView({ block: 'start', behavior: 'instant' })
-  heading?.focus({ preventScroll: true })
-}
-
-function Section({ id, number, title, intro, children }: { id: string; number: string; title: string; intro: string; children: ReactNode }) {
+function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: ReactNode }) {
   return <section id={id} className="m8-grid-section" aria-labelledby={`${id}-title`}>
-    <div className="m8-grid-section__heading"><span className="m8-grid-kicker">{number} / FOUNDATION</span><h2 id={`${id}-title`} tabIndex={-1}>{title}</h2><p>{intro}</p></div>
+    <div className="m8-grid-section__heading"><h2 id={`${id}-title`} tabIndex={-1}>{title}</h2><p>{intro}</p></div>
     {children}
   </section>
 }
@@ -139,28 +126,21 @@ function SafeAreaExplorer() {
   </div>
 }
 
-export function GridGuidance() {
-  return <main className="m8-grid-guide sb-unstyled">
-    <header className="m8-grid-header"><div className="m8-grid-header__content">
-      <h1 tabIndex={-1}>Grid</h1>
-      <p>Layout rules, responsive columns, and safe areas for web and mobile.</p>
-      <p className="m8-grid-header__note">An 8px spacing rhythm · 4, 8, and 12 columns · Interactive web and device simulators</p>
-    </div></header>
-    <div className="m8-grid-body">
-    <nav className="m8-grid-toc" aria-label="Grid guidance sections">
-      <h2>On this page</h2>
-      <div className="m8-grid-toc__links">{chapters.map(([id, label]) => <a key={id} href={`#${id}`} onClick={event => scrollToSection(event, id)}>{label}</a>)}</div>
-      <button type="button" className="m8-grid-back-top" aria-label="Back to top" title="Back to top" onClick={scrollToTop}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button>
-    </nav>
-    <div className="m8-grid-content">
+export function GridGuidance({ showBackToTop = true }: { showBackToTop?: boolean }) {
+  return <GuidePage title="Grid" intro="Layout rules, responsive columns, and safe areas for web and mobile." pattern="lattice">
+    <GuideBody navigation={
+      <GuideNavigation label="Grid guidance sections" actions={showBackToTop && <GuideBackToTop />}>
+        {chapters.map(([id, label]) => <GuideAnchor key={id} id={id}>{label}</GuideAnchor>)}
+      </GuideNavigation>
+    }>
 
-    <Section id="anatomy" number="01" title="Structure before decoration." intro="Use an 8px rhythm for layout, with 4px half-steps for compact spacing. Columns stretch between breakpoints; margins and gutters stay on the spacing scale.">
+    <Section id="anatomy" title="Structure before decoration." intro="Use an 8px rhythm for layout, with 4px half-steps for compact spacing. Columns stretch between breakpoints; margins and gutters stay on the spacing scale.">
       <div className="m8-grid-anatomy" role="img" aria-label="Grid anatomy: outer margins surround columns; gutters separate columns; container padding sits inside each content block."><span className="m8-grid-anatomy__margin">Margin</span><div><div className="m8-grid-anatomy__columns"><span>Column</span><i>Gutter</i><span>Column</span><i>Gutter</i><span>Column</span></div><div className="m8-grid-anatomy__block"><span>Content container</span><small>Internal padding follows the spacing scale</small></div></div><span className="m8-grid-anatomy__margin">Margin</span></div>
       <div className="m8-grid-three-up"><article><h3>Margin</h3><p>Space from the main content boundary to the first and last columns. It is separate from device safe-area insets.</p></article><article><h3>Gutter</h3><p>Space between columns. Modern8-bits uses the current layout gutter value for both outer margins and column gaps.</p></article><article><h3>Padding</h3><p>Space inside a card or container. Use spacing tokens; a button or icon does not need its own page-grid column.</p></article></div>
       <p className="m8-grid-caption">Align top-level cards, media, forms, and headings. Keep navigation and side panels outside the main content grid. Floating overlays use their own positioning and safe bounds.</p>
     </Section>
 
-    <Section id="responsive" number="02" title="One grid. Room to adapt." intro="Keep the existing Modern8-bits breakpoints: 4, 8, and 12 columns. Choose the breakpoint from the available application window, not the device name or physical resolution.">
+    <Section id="responsive" title="One grid. Room to adapt." intro="Keep the existing Modern8-bits breakpoints: 4, 8, and 12 columns. Choose the breakpoint from the available application window, not the device name or physical resolution.">
       <WebExplorer />
       <div className="m8-grid-callout"><strong>Why some column options are unavailable</strong><p>Some layouts need a specific number of columns. For example, two sections that each use 6 columns need a 12-column grid. Choosing 8 would change their size or push content out of place, so that option is unavailable.</p><p>To try different column counts, choose <strong>Full-width content</strong> in the simulator. If you change the viewport or layout, the simulator returns to <strong>Auto</strong> when your selected count no longer fits.</p></div>
       <div className="m8-grid-table-wrap"><table><caption>Modern8-bits responsive grid · logical CSS pixels on web</caption><thead><tr><th scope="col">Range</th><th scope="col">Window width</th><th scope="col">Columns</th><th scope="col">Margin / gutter</th><th scope="col">Useful spans</th></tr></thead><tbody>{gridRules.map(rule => <tr key={rule.name}><th scope="row">{rule.name}</th><td>{rule.min === 0 ? '< 672' : `${rule.min}${rule.max ? `–${rule.max}` : '+'}`}px</td><td>{rule.columns}</td><td>{rule.margin} / {rule.gap}px</td><td>{rule.spans}</td></tr>)}</tbody></table></div>
@@ -168,37 +148,35 @@ export function GridGuidance() {
       <p className="m8-grid-caption">The range follows the full app viewport/window. A nested pane can stack its contents earlier when its own available width is tight. Use container queries for that local adaptation rather than changing the global breakpoint tokens.</p>
     </Section>
 
-    <Section id="patterns" number="03" title="Choose the layout by its task." intro="Columns provide alignment, not a requirement to fill every track. Let content length and minimum usable pane widths decide when the structure changes.">
+    <Section id="patterns" title="Choose the layout by its task." intro="Columns provide alignment, not a requirement to fill every track. Let content length and minimum usable pane widths decide when the structure changes.">
       <p>Use the grid for structural alignment, then check visible content edges and balance inside components. Follow the shared <a href="./?path=/docs/foundation-alignment--docs" target="_top">Alignment rules →</a> for optical corrections, text baselines, and consistent layout anchors.</p>
       <div className="m8-grid-three-up m8-grid-patterns"><article><div className="m8-grid-pattern m8-grid-pattern--reading" aria-hidden="true"><span /><span /><span /></div><h3>Reading</h3><p>Center a text column inside the constrained grid. Start near 65ch for body copy and test the actual type and content.</p></article><article><div className="m8-grid-pattern m8-grid-pattern--dashboard" aria-hidden="true"><span /><span /><span /></div><h3>Dashboard</h3><p>Use a container capped at 1440px, including margins. Stack on small windows, then span 4 of 8 or 6 of 12 columns for halves.</p></article><article><div className="m8-grid-pattern m8-grid-pattern--board" aria-hidden="true"><span /><span /><span /></div><h3>Board or canvas</h3><p>Use fluid width when horizontal space serves the task. Contain intentional board overflow; keep page navigation and controls reachable.</p></article></div>
       <div className="m8-grid-callout"><h3>Bento layout</h3><p>Mix a larger feature card with smaller supporting cards on the same grid. Keep consistent gaps, let rows grow with their content, and stack cards in reading order on small screens. Card size provides hierarchy; static cards stay flat.</p><p><a href="./?path=/story/foundation-grid--bento-layout" target="_top">Try the Bento Layout example →</a> with column guides and longer placeholder text.</p></div>
       <div className="m8-grid-two-up"><article><h3>Responsive → adaptive</h3><p>Resize columns first. When two panes no longer fit, move to one pane with a clear back action. A tablet in a narrow window needs the narrow layout.</p></article><article><h3>Reflow with real content</h3><p>Use <code>minmax(0, 1fr)</code> and <code>min-width: 0</code>. Wrap long text and expand rows naturally. Check zoom, large text, keyboard focus, and RTL reading order.</p></article></div>
     </Section>
 
-    <Section id="safe-areas" number="04" title="Design inside the usable window." intro="A safe area protects content from system UI and display edges. Apply the device insets first, then add the Modern8-bits design margin inside that rectangle.">
+    <Section id="safe-areas" title="Design inside the usable window." intro="A safe area protects content from system UI and display edges. Apply the device insets first, then add the Modern8-bits design margin inside that rectangle.">
       <div className="m8-grid-callout"><strong>Window → safe rectangle → design margin → content grid.</strong><p>Backgrounds and decorative media may reach the display edge. Labels, controls, and essential content stay inside the safe bounds and outside reserved regions.</p></div>
       <SafeAreaExplorer />
       <div className="m8-grid-three-up"><article><h3>Use logical units</h3><p>These source measurements use Apple points (pt). Web layout uses CSS pixels; a point is not a physical pixel. The simulator uses a 1:1 logical design mapping only.</p></article><article><h3>Read runtime insets</h3><p>For production, read the host platform’s safe-area values. Browser bars, keyboards, zoom, orientation, and window resizing can change the usable region. Device profiles are design references.</p></article><article><h3>Respect fold &amp; window state</h3><p>Duo configurations include folded states, toolbars, camera occlusions, and split windows. A rectangular inset cannot describe every obstruction. Keep each pane usable independently.</p></article></div>
       <p>On iPad, check portrait, landscape, display zoom, and resized app windows. On phones, test both landscape directions and the bottom action area with the keyboard open. Keyboard avoidance is a separate layout concern; safe-area bottom is not keyboard height.</p>
     </Section>
 
-    <Section id="implementation" number="05" title="Apply it consistently." intro="These recipes use existing Modern8-bits tokens. The grid preview is documentation; native application components are not part of this React library.">
+    <Section id="implementation" title="Apply it consistently." intro="These recipes use existing Modern8-bits tokens. The grid preview is documentation; native application components are not part of this React library.">
       <details open><summary>Web · responsive content grid</summary><pre><code>{webGridExample}</code></pre></details>
       <details><summary>Web / installed web app · safe-area ownership</summary><pre><code>{safeAreaExample}</code></pre><p>Let the shell own top and side insets once. Add design spacing inside it. A fixed footer owns its own inset, and scrolling content reserves the footer’s full height so its last item remains reachable.</p><p><code>env(safe-area-inset-*, 0px)</code> uses the browser’s reported values. A zero value does not prove that every native reserved region is exposed to the web; test the target host. A wrapping native app must coordinate inset ownership with its web content.</p></details>
       <details><summary>Native applications · platform handoff</summary><p>Apply the same spacing, column, and adaptation rules in platform logical units. Let the native root layout guide constrain controls; add design margins inside it. Extend backgrounds deliberately, keep bottom actions above the gesture region, and coordinate keyboard avoidance separately.</p><p>Read window size, safe-area bounds, and any available occlusion or pane geometry from the host at runtime. Recalculate on rotation, resizing, fold-state changes, and system UI changes. Treat reference profiles as test cases, not production device-detection rules.</p></details>
       <div className="m8-grid-two-up"><article><h3>In Figma</h3><p>Use a frame in logical units. Draw the sourced safe rectangle and reserved regions as named guides, then place a stretch column grid inside the design margins. Use auto layout for content; fixed coordinates describe the device regions only.</p><p>This page introduces code-side guidance. It does not claim that corresponding Figma grid assets have been authored or synchronized.</p></article><article><h3>Before sharing</h3><ul><li>Check 320px, breakpoint boundaries, and a wide window.</li><li>Check every supported orientation and relevant device mode.</li><li>Keep the last action visible above bottom chrome and keyboard.</li><li>Check long content, text zoom, RTL, focus, and overflow.</li><li>Review default and low-fidelity in light and dark.</li></ul></article></div>
     </Section>
 
-    <Section id="extend" number="06" title="Add a device. Keep the guidance." intro="Device cards, selectors, diagrams, measurements, and source links all read the same local dataset. Adding a verified profile updates them together on the next documentation build.">
+    <Section id="extend" title="Add a device. Keep the guidance." intro="Device cards, selectors, diagrams, measurements, and source links all read the same local dataset. Adding a verified profile updates them together on the next documentation build.">
       <div className="m8-grid-device-list">{devices.map(device => <article key={device.id}><span className="m8-grid-kicker">{device.profiles.length} WINDOW PROFILES</span><h3>{device.name}</h3><p>{device.scope}</p><a href={device.source} target="_blank" rel="noreferrer">Device reference ↗</a></article>)}</div>
       <p>Ask a coding agent: <strong>“Add [device name] to the Modern8-bits Grid guidance using safearea.info. Follow docs/agents/grid-devices.md and run the documented validation.”</strong></p>
       <p><a href="./grid-devices.md" target="_blank" rel="noreferrer">Read the AI device-extension guide ↗</a> · <a href="./grid-devices.json" target="_blank" rel="noreferrer">Download the current measurement data ↗</a></p>
       <details><summary>Maintainer import command</summary><pre><code>node scripts/sync-safearea.mjs &lt;slug-from-safearea.info&gt;</code></pre><p>Run from the repository root. The importer validates geometry and updates the dataset; it leaves unavailable measurements out of the explorer. Build Storybook to refresh its downloadable guide and data. Publishing uses the project’s normal deployment workflow.</p></details>
     </Section>
 
-    <section id="references" className="m8-grid-section" aria-labelledby="grid-references-title"><div className="m8-grid-section__heading"><span className="m8-grid-kicker">07 / REFERENCES</span><h2 id="grid-references-title" tabIndex={-1}>Learn from the foundations.</h2><p>The principles are informed by these references. Breakpoints, columns, and spacing remain Modern8-bits decisions.</p></div><div className="m8-grid-two-up">{references.map(reference => <article key={reference.url}><h3><a href={reference.url} target="_blank" rel="noreferrer">{reference.name} ↗</a></h3><p>{reference.contribution}</p></article>)}</div></section>
-    <footer className="m8-grid-footer">MODERN8-BITS / GRID &amp; SAFE AREAS<span>8px rhythm. Content comes first.</span></footer>
-    </div>
-    </div>
-  </main>
+    <section id="references" className="m8-grid-section" aria-labelledby="grid-references-title"><div className="m8-grid-section__heading"><h2 id="grid-references-title" tabIndex={-1}>Learn from the foundations.</h2><p>The principles are informed by these references. Breakpoints, columns, and spacing remain Modern8-bits decisions.</p></div><div className="m8-grid-two-up">{references.map(reference => <article key={reference.url}><h3><a href={reference.url} target="_blank" rel="noreferrer">{reference.name} ↗</a></h3><p>{reference.contribution}</p></article>)}</div></section>
+    </GuideBody>
+  </GuidePage>
 }

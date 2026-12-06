@@ -1,14 +1,7 @@
-.m8-component-guide :is(h1, h2)[id] { scroll-margin-top: var(--m8-space-6); }
-.m8-component-guide .m8-grid-toc .m8-grid-back-top { display: grid; padding: 0; color: var(--m8-action-on-primary); }
-.m8-component-guide .m8-grid-toc .m8-grid-back-top:hover { color: var(--m8-text-primary); text-decoration: none; }
-.m8-component-guide .m8-grid-section__heading { margin-block-end: var(--m8-space-4); }
-.m8-component-guide .m8-grid-section > :is(p, ul) { max-inline-size: 65ch; }
 .m8-component-guide .m8-grid-section > :is(ul, ol):not(.m8-guide-references) > li { margin-block: var(--m8-space-2); }
-.m8-component-guide .m8-grid-section code { font-family: var(--m8-presentation-font-detail); }
 .m8-component-guide fieldset { min-inline-size: 0; }
 .m8-component-guide textarea { scroll-margin-block: var(--m8-space-4); }
 
-.m8-component-guide :is(.m8-grid-header__content, .m8-grid-body) { padding-inline: var(--m8-layout-gutter); }
 .m8-guide-tabs > .m8-tabs > .m8-tabs__list {
   max-inline-size: calc(1200px - 2 * var(--m8-layout-gutter));
   margin-inline: max(var(--m8-layout-gutter), calc((100% - 1200px) / 2 + var(--m8-layout-gutter)));
@@ -31,6 +24,7 @@
 .m8-guide-reference-table thead th:first-child { inline-size: 39%; }
 .m8-guide-reference-table[aria-labelledby=usage] thead th:first-child { inline-size: 48%; }
 .m8-guide-reference-table tbody th { font-weight: 500; }
+.m8-component-guide .m8-guide-reference-table tbody tr:last-child > :is(th, td) { border-block-end: 0; }
 .m8-guide-reference-table tbody td { color: var(--m8-text-secondary); }
 .m8-guide-choice-reason { display: block; margin-block-start: var(--m8-space-1); }
 .m8-guide-reference-table td strong { color: var(--m8-text-primary); }
@@ -73,17 +67,11 @@
   --m8-guide-example-padding: var(--m8-layout-gutter-small);
 }
 
-.m8-playground__toolbar {
-  display: flex;
-  justify-content: space-between;
-  border-block-end: var(--m8-stroke-hairline) solid var(--m8-border-default);
-  background: var(--m8-background-surface);
-}
-
 .m8-playground__selectors {
   display: flex;
   min-inline-size: 0;
-  flex: 1;
+  border-block-end: var(--m8-stroke-hairline) solid var(--m8-border-default);
+  background: var(--m8-background-surface);
 }
 
 .m8-playground__selectors > .m8-field {
@@ -118,46 +106,9 @@
   inset-inline-end: var(--m8-space-2);
 }
 
-.m8-playground__options-trigger {
-  align-self: center;
-  flex: none;
-  margin-inline: var(--m8-space-1);
-}
-
-.m8-playground__options-trigger[aria-expanded=true] { background: var(--m8-action-subtle-hover); }
-
-.m8-playground__settings {
-  display: grid;
-  gap: var(--m8-space-3);
-  padding: var(--m8-guide-example-padding);
-  border-block-end: var(--m8-stroke-hairline) solid var(--m8-border-default);
-  background: var(--m8-background-canvas);
-}
-
-.m8-playground__settings[hidden] { display: none; }
-.m8-playground__reset { justify-self: end; }
-
-.m8-playground__controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
-  align-items: end;
-  gap: var(--m8-space-3);
-}
-
-.m8-playground__controls .m8-checkbox {
-  align-items: center;
-  min-block-size: var(--m8-input-height-md);
-}
-
 @container m8-playground (max-width: 440px) {
   .m8-playground__selectors .m8-field__label { inset-inline-start: var(--m8-space-2); }
   .m8-playground__selectors .m8-select .m8-select__control { padding-inline: var(--m8-space-2) var(--m8-space-8); }
-  .m8-playground__controls .m8-field__input {
-    padding-inline-start: var(--m8-space-2);
-    font: var(--m8-type-body-small-font);
-  }
-  .m8-playground__controls .m8-select .m8-select__control { padding-inline-end: var(--m8-space-8); }
-  .m8-playground__controls .m8-select__icon { inset-inline-end: var(--m8-space-2); }
 }
 
 .m8-playground .m8-story-canvas {
@@ -176,9 +127,9 @@
 }
 
 @container m8-playground (min-width: 672px) {
-  .m8-playground :is(.m8-playground__settings, .m8-story-canvas) { --m8-guide-example-padding: var(--m8-layout-gutter-medium); }
+  .m8-playground .m8-story-canvas { --m8-guide-example-padding: var(--m8-layout-gutter-medium); }
 }
 
 @container m8-playground (min-width: 1056px) {
-  .m8-playground :is(.m8-playground__settings, .m8-story-canvas) { --m8-guide-example-padding: var(--m8-layout-gutter-large); }
+  .m8-playground .m8-story-canvas { --m8-guide-example-padding: var(--m8-layout-gutter-large); }
 }

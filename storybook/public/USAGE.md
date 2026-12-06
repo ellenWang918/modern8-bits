@@ -88,6 +88,8 @@ Completion: every used prop exists in the component's TypeScript definition and 
 
 ## Apply shared rules
 
+Group content with spacing, alignment, and headings. Add a divider only when it clarifies a boundary that the layout alone leaves unclear. Use explanatory text for information people need to act, understand an outcome, or recover from an error. Remove copy that repeats visible labels or states. Preserve accessible names, task instructions, and feedback.
+
 Keep focus visible at the control edge. Use an inset colour that contrasts with filled controls, and keep errors and selections recognisable while the control has focus.
 
 Use semantic colours such as `background/canvas`, `text/primary`, `border/focus`, and `action/primary`; CSS maps `/` to `-` with `--m8-`. Status containers use paired `status/*` and `status/on-*`; inline messages use `status/*/text`. Keep status wording explicit in both presentations, because low-fidelity intentionally removes hue differences.

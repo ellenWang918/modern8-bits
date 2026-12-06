@@ -1,66 +1,38 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { CommonIcons } from './CommonIcons'
-import './grid.css'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
 import './icons.css'
 
 <Meta title="Foundation/Icons" />
 
-<main className="m8-grid-guide m8-icons-guide sb-unstyled">
-  <header className="m8-grid-header">
-    <div className="m8-grid-header__content">
-      <h1 id="icons-overview" tabIndex={-1}>Icons</h1>
-      <p>Modern8-bits uses Carbon Icons to identify actions, navigation, and status.</p>
-    </div>
-  </header>
+<GuideArticle title="Icons" intro="Modern8-bits uses Carbon Icons to identify actions, navigation, and status." pattern="quatrefoil" headingId="icons-overview" className="m8-icons-guide">
 
-  <div className="m8-grid-body">
-    <nav className="m8-grid-toc" aria-label="Icons guide sections">
-      <h2>On this page</h2>
-      <div className="m8-grid-toc__links">
-        <a href="#icons-common">Common icons</a>
-        <a href="#icons-usage">Size and labels</a>
-        <a href="#icons-resources">Figma and React</a>
-      </div>
-      <a className="m8-grid-back-top" href="#icons-overview" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
-    </nav>
+<DocSection id="icons-common" title="Common icons">
+  <p>Give each icon a consistent meaning wherever it appears.</p>
+  <CommonIcons />
+</DocSection>
 
-    <div className="m8-grid-content">
-      <section className="m8-grid-section" aria-labelledby="icons-common">
-        <div className="m8-grid-section__heading">
-          <h2 id="icons-common" tabIndex={-1}>Common icons</h2>
-          <p>Give each icon a consistent meaning wherever it appears.</p>
-        </div>
-        <CommonIcons />
-      </section>
+<DocSection id="icons-usage" title="Size and labels">
+  <ul>
+    <li>Use a 16 px icon beside a button label. Icon-only buttons use 16, 20, or 24 px artwork in 32, 40, or 48 px controls.</li>
+    <li>Pair unfamiliar actions with a visible label. Give icon-only controls an accessible action name, such as “Close dialog”.</li>
+    <li>Let the icon inherit the text colour. Pair status icons with wording such as “Project ready” so the meaning is clear in both appearances.</li>
+  </ul>
+  <p><a href="./?path=/docs/component-button--overview#button-icons" target="_top">See icons in buttons</a></p>
+</DocSection>
 
-      <section className="m8-grid-section" aria-labelledby="icons-usage">
-        <div className="m8-grid-section__heading">
-          <h2 id="icons-usage" tabIndex={-1}>Size and labels</h2>
-        </div>
-        <ul>
-          <li>Use a 16 px icon beside a button label. Icon-only buttons use 16, 20, or 24 px artwork in 32, 40, or 48 px controls.</li>
-          <li>Pair unfamiliar actions with a visible label. Give icon-only controls an accessible action name, such as “Close dialog”.</li>
-          <li>Let the icon inherit the text colour. Pair status icons with wording such as “Project ready” so the meaning is clear in both appearances.</li>
-        </ul>
-        <p><a href="./?path=/docs/component-button--overview#button-icons" target="_top">See icons in buttons</a></p>
-      </section>
-
-      <section className="m8-grid-section" aria-labelledby="icons-resources">
-        <div className="m8-grid-section__heading">
-          <h2 id="icons-resources" tabIndex={-1}>Figma and React</h2>
-          <p>Use IBM’s UI Icon Library in Figma. In React, the starter includes the nine icons above as <code>CarbonIcon</code>. For more icons, use the original artwork from Carbon.</p>
-        </div>
-        <pre><code>{`import { Button, CarbonIcon } from './components'
+<DocSection id="icons-resources" title="Figma and React">
+  <p>Use IBM’s UI Icon Library in Figma. In React, the starter includes the nine icons above as <code>CarbonIcon</code>. For more icons, use the original artwork from Carbon.</p>
+  <pre><code>{`import { Button, CarbonIcon } from './components'
 
 <Button leadingIcon={<CarbonIcon name="add" />}>
   Add project
 </Button>`}</code></pre>
-        <ul>
-          <li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/icons/library" target="_blank" rel="noreferrer">Browse the Carbon icon library</a></li>
-          <li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines" target="_blank" rel="noreferrer">Find the Figma library in Carbon’s guidelines</a></li>
-          <li><a href="./notices/carbon-icons.txt" target="_blank" rel="noreferrer">Read the Apache 2.0 licence and source notice</a></li>
-        </ul>
-      </section>
-    </div>
-  </div>
-</main>
+  <ul>
+    <li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/icons/library" target="_blank" rel="noreferrer">Browse the Carbon icon library</a></li>
+    <li><a href="https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines" target="_blank" rel="noreferrer">Find the Figma library in Carbon’s guidelines</a></li>
+    <li><a href="./notices/carbon-icons.txt" target="_blank" rel="noreferrer">Read the Apache 2.0 licence and source notice</a></li>
+  </ul>
+</DocSection>
+
+</GuideArticle>

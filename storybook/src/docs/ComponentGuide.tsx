@@ -1,8 +1,9 @@
 import { Children, isValidElement, useEffect, useMemo, useState, type ReactElement, type ReactNode } from 'react'
 import { Tabs } from '../components/Tabs/Tabs'
 import { componentGuideData, type GuideTitle } from './component-guide.data'
+import { componentHeroPattern } from './component-hero-patterns'
+import { DocSection, GuideBody, GuideNavigation, GuidePage } from './GuidePage'
 import { GuideChoices, GuideTable } from './GuideContent'
-import '../foundations/grid.css'
 import './component-guide.css'
 
 const tabLabels = {
@@ -107,28 +108,19 @@ export function ComponentGuide({ title, intro, headingId = 'component-overview',
       id: tab,
       label: tabLabels[tab],
       content: (
-        <div className="m8-grid-body">
-          <nav className="m8-grid-toc" aria-label={`${title} ${tabLabels[tab]} sections`}>
-            <h2>On this page</h2>
-            <div className="m8-grid-toc__links">
-              {visibleSections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}
-            </div>
-            <a className="m8-grid-back-top" href={`#${headingId}`} aria-label="Back to top"><span aria-hidden="true">↑</span></a>
-          </nav>
-          <div className="m8-grid-content">{visibleSections.map(section => section.element)}</div>
-        </div>
+        <GuideBody navigation={
+          <GuideNavigation label={`${title} ${tabLabels[tab]} sections`}>
+            {visibleSections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}
+          </GuideNavigation>
+        }>
+          {visibleSections.map(section => section.element)}
+        </GuideBody>
       ),
     }
   })
 
   return (
-    <main className="m8-grid-guide m8-component-guide sb-unstyled">
-      <header className="m8-grid-header">
-        <div className="m8-grid-header__content">
-          <h1 id={headingId} tabIndex={-1}>{title}</h1>
-          <p>{intro}</p>
-        </div>
-      </header>
+    <GuidePage className="m8-component-guide" title={title} intro={intro} headingId={headingId} pattern={componentHeroPattern[title]}>
       <div className="m8-guide-tabs" id="component-guide-tabs">
         <Tabs label={`${title} documentation`} items={items} value={navigation.tab}
           onValueChange={value => {
@@ -136,7 +128,7 @@ export function ComponentGuide({ title, intro, headingId = 'component-overview',
             if (tab) setNavigation({ tab })
           }} />
       </div>
-    </main>
+    </GuidePage>
   )
 }
 
@@ -156,14 +148,7 @@ function getManagerWindow() {
 
 export function GuideSection(props: GuideSectionProps) {
   const { id, title } = sectionInfo(props)
-  return (
-    <section className="m8-grid-section" aria-labelledby={id}>
-      <div className="m8-grid-section__heading">
-        <h2 id={id} tabIndex={-1}>{title}</h2>
-      </div>
-      {props.children}
-    </section>
-  )
+  return <DocSection id={id} title={title}>{props.children}</DocSection>
 }
 
 export function GuideExample({ children }: { children: ReactNode }) {

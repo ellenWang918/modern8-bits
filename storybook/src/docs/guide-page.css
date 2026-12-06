@@ -1,0 +1,53 @@
+.m8-doc-guide :is(h1, h2, section)[id] { scroll-margin-top: var(--m8-space-6); }
+.m8-doc-guide :is(.m8-grid-header, .m8-grid-section, .m8-grid-section > details) { border-block-end: 0; }
+.m8-doc-guide .m8-grid-section__heading { margin-block-end: var(--m8-space-4); }
+.m8-doc-section__heading--with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--m8-space-2) var(--m8-space-4);
+}
+.m8-doc-guide .m8-doc-section__heading--with-action h2 { margin: 0; }
+.m8-doc-guide .m8-grid-section > :is(p, ul, ol) { max-inline-size: 65ch; }
+.m8-doc-guide .m8-grid-section code { font-family: var(--m8-presentation-font-detail); }
+.m8-doc-guide pre:has(> .docblock-source) { padding: 0; border: 0; background: transparent; }
+.m8-doc-guide pre > .docblock-source { margin: 0; box-shadow: none; }
+.m8-doc-guide .docblock-source pre { margin: 0; border: 0; }
+
+.m8-doc-guide :is(.m8-grid-header__content, .m8-grid-body) { padding-inline: var(--m8-layout-gutter); }
+.m8-doc-guide .m8-grid-toc { height: auto; }
+.m8-doc-guide .m8-grid-toc__links { flex: 0 1 auto; }
+
+@media (width > 960px) {
+  .m8-doc-guide .m8-grid-toc { max-height: calc(100dvh - 2 * var(--m8-space-6)); }
+}
+
+@media (width <= 960px) {
+  .m8-doc-guide .m8-grid-toc { border-block-end: 0; }
+}
+
+.m8-doc-guide .m8-grid-header__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m8-space-4);
+}
+.m8-doc-guide__heading { min-inline-size: 0; }
+.m8-doc-guide__heading p { max-inline-size: 65ch; }
+.m8-doc-guide__pattern {
+  --m8-hero-tile-size: var(--m8-space-12);
+  flex: none;
+  inline-size: calc(2 * var(--m8-hero-tile-size));
+  aspect-ratio: 1;
+  background: var(--m8-text-primary);
+  mask-size: var(--m8-hero-tile-size) var(--m8-hero-tile-size);
+  mask-repeat: repeat;
+  pointer-events: none;
+}
+
+[data-presentation='low-fidelity'] .m8-doc-guide__pattern { display: none; }
+
+@media (max-width: 672px) {
+  .m8-doc-guide__pattern { inline-size: var(--m8-hero-tile-size); }
+}

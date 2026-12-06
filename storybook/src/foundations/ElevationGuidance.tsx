@@ -1,12 +1,12 @@
-import { useId, useState, type MouseEvent, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { elevationLayers, elevationRecipe, elevationRoles, elevationScenarios } from './elevation.data'
-import './variables.css'
+import { GuideAnchor, GuideBackToTop, GuideBody, GuideNavigation, GuidePage } from '../docs/GuidePage'
 import './elevation-guidance.css'
 
 const sections = [['roles', 'Surface roles'], ['simulator', 'Try the rules'], ['appearance', 'Light, dark & low-fidelity'], ['states', 'Interaction states'], ['layers', 'Stacking order'], ['implementation', 'Tokens & implementation'], ['references', 'References']] as const
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return <section id={`elevation-${id}`} className="m8-elevation-section" aria-labelledby={`elevation-${id}-title`}>
+  return <section id={`elevation-${id}`} className="m8-grid-section m8-elevation-section" aria-labelledby={`elevation-${id}-title`}>
     <h2 id={`elevation-${id}-title`} tabIndex={-1}>{title}</h2>{children}
   </section>
 }
@@ -79,26 +79,14 @@ function ElevationSimulator() {
   </div>
 }
 
-export function ElevationGuidance() {
-  const navigate = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault()
-    const section = event.currentTarget.closest('.m8-elevation-docs')?.querySelector<HTMLElement>(`#elevation-${id}`)
-    section?.scrollIntoView({ block: 'start', behavior: 'instant' })
-    section?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
-  }
-  const backToTop = (event: MouseEvent<HTMLButtonElement>) => {
-    const heading = event.currentTarget.closest('.m8-elevation-docs')?.querySelector<HTMLElement>('h1')
-    heading?.closest('header')?.scrollIntoView({ block: 'start', behavior: 'instant' })
-    heading?.focus({ preventScroll: true })
-  }
-  return <main className="m8-variables m8-elevation-docs sb-unstyled">
-    <header className="m8-variables__header"><div className="m8-variables__header-content">
-      <h1 tabIndex={-1}>Elevation</h1>
-      <p>Show what sits on the page, what can move, and what floats above it.</p>
-      <p className="m8-variables__note">Four surface roles · Background wells and lifted surfaces · Independent stacking order</p>
-    </div></header>
-    <div className="m8-variables__body">
-      <div className="m8-variables__content">
+export function ElevationGuidance({ showBackToTop = true }: { showBackToTop?: boolean }) {
+  return <GuidePage className="m8-elevation-docs" title="Elevation" pattern="steps"
+    intro="Show what sits on the page, what can move, and what floats above it.">
+    <GuideBody navigation={
+      <GuideNavigation label="Elevation table of contents" actions={showBackToTop && <GuideBackToTop />}>
+        {sections.map(([id, label]) => <GuideAnchor key={id} id={'elevation-' + id}>{label}</GuideAnchor>)}
+      </GuideNavigation>
+    }>
         <Section id="roles" title="Start flat. Add depth when it helps.">
           <ElevationAnatomy />
           <p>Use Base for the page. Place Sunken on Base to create a background well for other components. Add Raised when a surface can move or needs one clear point of emphasis. Use Overlay when content temporarily covers other content.</p>
@@ -136,8 +124,6 @@ export function ElevationGuidance() {
           <p><a href="https://m3.material.io/styles/elevation/overview" target="_blank" rel="noreferrer">Material 3 · Elevation ↗</a> informs the small set of levels, use of surface tone as a depth cue, and consistent resting states.</p>
           <p>Modern8-bits uses four named roles and a neutral palette. Sunken follows the background-well idea from Atlassian; our dark mapping is adapted to the existing black Base. These roles are our own decisions, not Material dp measurements or copies of either reference’s token scale.</p>
         </Section>
-      </div>
-      <nav className="m8-variables__toc" aria-label="Elevation table of contents"><h2>On this page</h2><div className="m8-variables__toc-links">{sections.map(([id, label]) => <a key={id} href={`#elevation-${id}`} onClick={event => navigate(event, id)}>{label}</a>)}</div><button type="button" className="m8-variables__back-top" aria-label="Back to top" title="Back to top" onClick={backToTop}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg></button></nav>
-    </div>
-  </main>
+    </GuideBody>
+  </GuidePage>
 }

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 import { CategorySelection } from './CategorySelection'
-const meta = { title: 'Pattern/Category Selection', component: CategorySelection, tags: ['autodocs'], parameters: { docs: { description: { component: 'Radio selects one category; Checkbox selects several. Both examples show group validation and in-memory results. Informational Badge/Chip is not a selection control.' } } } } satisfies Meta<typeof CategorySelection>
+const meta = { title: 'Pattern/Category Selection', component: CategorySelection } satisfies Meta<typeof CategorySelection>
 export default meta
 type Story = StoryObj<typeof meta>
 export const AllModes: Story = {

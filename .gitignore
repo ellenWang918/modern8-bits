@@ -3,5 +3,7 @@ dist/
 storybook-static/
 *.tsbuildinfo
 .DS_Store
+*.log
+/.scratch/
 storybook/public/grid-devices.md
 storybook/public/grid-devices.json

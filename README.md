@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ellenWang918/modern8-bits/main/logo-blk.svg" alt="Modern8-bits logo" width="88" />
+  <img src="docs/assets/modern8-bits-mark.svg" alt="" width="72" />
 </p>
 
 <h1 align="center">Modern8-bits</h1>
 
 <p align="center">
-  A flexible design system with clear, contemporary foundations and a touch of 8-bit character.
+  A design system for responsive web products with neutral foundations and subtle 8-bit details.
 </p>
 
 <p align="center">
@@ -13,22 +13,16 @@
   <a href="https://www.figma.com/design/Ig6OBlF54TZEoe3D8BwwlJ/Modern8-bits">Figma library</a>
 </p>
 
-Modern8-bits is a growing design system for building consistent digital experiences across products. It pairs reusable design tokens and React components with interactive Storybook documentation.
+## Explore the system
 
-It prioritizes people building responsive web products with coding agents, including people without design skills, while supporting designers and developers with explicit foundations. The visual direction is industry-neutral: contemporary interfaces with subtle nostalgia and optional pixel details.
+- **Get started** includes a React starter, a working example, and [AI usage guidelines](docs/guides/ai-usage-guidelines.md) with a copyable prompt in Storybook.
+- **Foundation** covers design tokens, alignment, grid and device safe areas, elevation, and Carbon icons. Try Default and Low-fidelity in both light and dark.
+- **Component** documents 20 React components. Each guide has an Overview with a Playground, Specs & Guidelines, and Development instructions for developers and AI agents.
+- **Pattern** brings components together in Category Selection, Edit Project, and Nested Menus.
 
-The first release targets one fixed theme with light and dark appearances, plus an independent low-fidelity presentation for reviewing structure. Start with [USAGE.md](USAGE.md) and Storybook’s **Get started → Getting Started** page. Read the [AI usage guidelines](docs/guides/ai-usage-guidelines.md) for a coding-agent prompt, a worked example, and a review checklist. See the [confirmed brief](.scratch/foundations-first-release/spec.md) and [one-week plan](.scratch/foundations-first-release/plan.md).
+## Run Storybook locally
 
-## What's included
-
-- **Foundations:** color, themes, typography, spacing, geometry, and motion.
-- **Components:** Button, Input, Textarea, Select, Checkbox, Radio, Badge, Card, Dropdown Menu, Dialog, Toggle, Tabs, Breadcrumb, List, Modal, Progress Bar, Search, Slider, Tile, and Skeleton Loading.
-- **Storybook:** component examples, controls, accessibility checks, and usage documentation.
-- **Design direction:** a neutral, adaptable base with pixel details used as a restrained accent.
-
-## Get started
-
-The Storybook app lives in the `storybook` folder.
+Use Node.js 22 or newer.
 
 ```sh
 cd storybook
@@ -36,38 +30,29 @@ npm ci
 npm run storybook
 ```
 
-Open [http://localhost:6006](http://localhost:6006) to browse the components and foundations.
+Open [local Storybook](http://localhost:6006). For setup and component APIs, read [USAGE.md](USAGE.md).
 
-## Project structure
+## Repository structure
 
-```text
-storybook/
-├── .storybook/       # Storybook configuration and Modern8-bits branding
-├── src/
-│   ├── components/   # React components and their stories
-│   ├── foundations/  # Foundation documentation
-│   └── styles/       # Design tokens and global styles
-└── vitest.config.ts  # Storybook story tests
-```
-
-The detailed foundation guide is in [DESIGN.md](./DESIGN.md), and token governance is in [TOKEN-RULE.md](./TOKEN-RULE.md). Component documentation and examples are available in [Storybook](https://modern8-bits-up.vercel.app/).
-
-## Development commands
-
-Run these from `storybook/`:
-
-| Command | Description |
+| Path | Contents |
 | --- | --- |
-| `npm run storybook` | Start Storybook locally on port 6006 |
-| `npm run build-storybook` | Build the static Storybook site |
-| `npx vitest run` | Run the Storybook stories in Chromium |
-| `npm run dev` | Start the Vite application |
-| `npm run build` | Type-check and build the Vite application |
+| [`storybook/src/components/`](storybook/src/components/) | React components, docs, and interaction stories |
+| [`storybook/src/foundations/`](storybook/src/foundations/) | Foundation guides, demos, and device measurements |
+| [`storybook/src/patterns/`](storybook/src/patterns/) | Workflows that combine components |
+| [`storybook/src/docs/`](storybook/src/docs/) | Shared documentation layout and examples |
+| [`storybook/src/styles/`](storybook/src/styles/) | Semantic tokens, themes, and presentation styles |
+| [`docs/`](docs/) | Guides, maintainer workflows, and the README logo |
+| [`scripts/`](scripts/) | Starter packaging and Grid device imports |
 
-## Design and implementation
+## Build and test
 
-The system uses CSS custom properties with the `--m8-` prefix. Components should use semantic tokens so light and dark themes can share the same structure. The type system pairs Space Grotesk for display, IBM Plex Sans for interface text, and IBM Plex Mono for compact labels and details.
+Run these commands from `storybook/`.
 
-The Storybook Design panel links to the [Modern8-bits Figma file](https://www.figma.com/design/Ig6OBlF54TZEoe3D8BwwlJ/Modern8-bits). The current library is under active development; component stories document the implemented states and variants.
+| Command | Purpose |
+| --- | --- |
+| `npm run build-storybook` | Build the static Storybook site used by Vercel |
+| `npx playwright install chromium` | Install the browser for story tests |
+| `npx vitest run` | Run Storybook tests in Chromium |
+| `npm run build` | Type-check and build the Vite app |
 
-Figma is the authoring source for design decisions. Code definitions are maintained manually and must be checked against Figma before claiming parity. The [verified inventory](.scratch/foundations-first-release/figma-inventory.md) records current differences.
+Figma is the source for design decisions. The React and CSS implementation is maintained separately. See [DESIGN.md](DESIGN.md) for the foundations and [TOKEN-RULE.md](TOKEN-RULE.md) for token naming and Figma-to-CSS mappings.

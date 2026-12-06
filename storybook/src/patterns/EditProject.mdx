@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
+import { EditProject } from './EditProject'
+import * as Stories from './EditProject.stories'
+
+<Meta of={Stories} />
+
+<GuideArticle title="Edit project" intro="Edit project details and manage who can see them." pattern="frame">
+
+<DocSection id="example" title="Interactive workflow">
+  <EditProject />
+</DocSection>
+
+<DocSection id="guidelines" title="Validation and feedback">
+
+Save with a missing project type to see how validation returns focus to the field. Use **More actions** to try the archive confirmation.
+
+<a href="./?path=/story/pattern-edit-project--presentation-review" target="_top">Review the form across appearances and presentations</a>
+
+</DocSection>
+
+</GuideArticle>

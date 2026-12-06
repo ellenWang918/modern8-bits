@@ -2,6 +2,7 @@ import '../../docs/component-demos.css'
 import '../../docs/try-it-layout.css'
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, userEvent, within } from 'storybook/test'
 import { List, ListItem } from '../List/List'
 import { Search, type SearchProps } from './Search'
 
@@ -28,5 +29,32 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const SearchProjects: Story = { render: args => <ProjectSearch {...args} /> }
+export const SearchProjects: Story = {
+  render: args => <ProjectSearch {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const search = canvas.getByRole('searchbox', { name: 'Search projects' })
+    const status = canvas.getByRole('status')
+
+    await userEvent.type(search, 'design')
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(1)
+    await expect(canvas.getByRole('listitem')).toHaveTextContent('Design library')
+    await expect(status).toHaveTextContent(/^1 project$/)
+
+    await userEvent.keyboard('{Escape}')
+    await expect(search).toHaveValue('')
+    await expect(search).toHaveFocus()
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
+
+    await userEvent.type(search, 'missing')
+    await expect(status).toHaveTextContent('No projects found.')
+    await expect(canvas.queryByRole('listitem')).not.toBeInTheDocument()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }))
+    await expect(search).toHaveValue('')
+    await expect(search).toHaveFocus()
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(3)
+    await expect(status).toHaveTextContent(/^3 projects$/)
+  },
+}
 export const Unavailable: Story = { args: { disabled: true, hint: 'Search is unavailable while projects sync.' } }

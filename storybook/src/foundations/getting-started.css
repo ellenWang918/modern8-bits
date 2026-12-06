@@ -1,7 +1,3 @@
-.m8-getting-started { max-width: 1120px; margin-inline: auto; padding: var(--m8-layout-gutter); color: var(--m8-text-primary); font: var(--m8-type-body-base-font); }
-.m8-getting-started > section { margin-top: var(--m8-space-12); }
-.sbdocs .m8-getting-started h1 { font: var(--m8-type-display-large-font); letter-spacing: var(--m8-type-display-large-tracking); }
-.sbdocs .m8-getting-started h2 { font: var(--m8-type-heading-card-font); }
 .m8-getting-started__controls { display: flex; flex-wrap: wrap; gap: var(--m8-space-8); }
 .m8-getting-started fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
 .m8-getting-started legend { font: var(--m8-type-ui-label-font); margin-bottom: var(--m8-space-2); }

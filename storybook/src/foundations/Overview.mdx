@@ -1,35 +1,40 @@
 import { Meta } from '@storybook/addon-docs/blocks'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
 
 <Meta title="Get started/Overview" />
 
-# Modern8-bits Design System
+<GuideArticle title="Modern8-bits Design System" intro="A design system for building clear, contemporary web products with a touch of 8-bit nostalgia. Shared foundations make everyday design decisions easier; optional pixel details add character." pattern="diamond">
 
-A design system for building clear, contemporary web products with a touch of 8-bit nostalgia. Shared foundations make everyday design decisions easier; optional pixel details add character.
-
-## Who it is for
+<DocSection id="who-it-is-for" title="Who it is for">
 
 Modern8-bits supports designers, developers, and people building with coding agents who have little or no design experience. Its neutral visual language can support different industries, while content and imagery give each product its own identity.
 
-## Design principles
+</DocSection>
+
+<DocSection id="design-principles" title="Design principles">
 
 - **Clarity first.** Use readable typography, clear hierarchy, and predictable interactions.
 - **A coherent foundation.** Shared colour, typography, spacing, and geometry rules keep components consistent.
 - **Character with restraint.** Keep everyday interfaces neutral; use pixel accents deliberately.
 - **Meaning survives presentation.** Preserve labels, focus, feedback, and behaviour in both finished and low-fidelity views.
 
-## Current scope
+</DocSection>
+
+<DocSection id="current-scope" title="Current scope">
 
 The current release focuses on mobile-first, responsive web interfaces:
 
 - Colour, typography, spacing, layout, geometry, and motion foundations.
-- Ten React components including actions, form fields, selection controls, surfaces, and overlays.
+- Twenty React components including actions, form fields, selection controls, surfaces, and overlays.
 - Default and low-fidelity presentations, each with independent light and dark appearances.
 
 Try the <a href="./?path=/story/pattern-edit-project--workflow" target="_top">Edit project workflow</a> to see the components in one form, or use the category selection pattern to compare single and multiple choices.
 
 Figma authors the design decisions; code is synchronized manually. Supported mappings and differences between Figma and code are documented in Design Token.
 
-## Explore the system
+</DocSection>
+
+<DocSection id="explore-the-system" title="Explore the system">
 
 - <a href="./?path=/docs/get-started-getting-started--docs" target="_top">Getting Started</a> — choose a presentation and try the components together.
 - <a href="./?path=/docs/get-started-start-project--docs" target="_top">Start a project</a> — download a runnable starter.
@@ -39,3 +44,7 @@ Figma authors the design decisions; code is synchronized manually. Supported map
 - <a href="./?path=/docs/foundation-grid--docs" target="_top">Grid</a> — explore responsive columns, web and mobile layouts, device safe areas, and reserved regions.
 - <a href="./?path=/docs/foundation-elevation--docs" target="_top">Elevation</a> — choose Base, Sunken, Raised, or Overlay surfaces and try their light, dark, and low-fidelity behavior.
 - [Figma library](https://www.figma.com/design/Ig6OBlF54TZEoe3D8BwwlJ/modern8-bits?node-id=3-9) — explore the authored foundations and components.
+
+</DocSection>
+
+</GuideArticle>

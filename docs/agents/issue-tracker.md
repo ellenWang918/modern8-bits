@@ -2,6 +2,8 @@
 
 Issues and specs for this repo live as markdown files in `.scratch/`.
 
+Keep working notes, handoffs, screenshots, and design explorations in this local folder. Put maintained guidance in `docs/` and assets used by Storybook in `storybook/public/`.
+
 ## Conventions
 
 - One feature per directory: `.scratch/<feature-slug>/`

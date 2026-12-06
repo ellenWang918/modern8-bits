@@ -1,14 +1,40 @@
 import { Markdown, Meta } from '@storybook/addon-docs/blocks'
+import { DocSection, GuideArticle } from '../docs/GuidePage'
+import { AgentPrompt, CopyAgentPrompt } from './AgentPrompt'
 import guidelines from '../../../docs/guides/ai-usage-guidelines.md?raw'
+
+export const [guideHeader, ...guideSections] = guidelines.trim().split(/\r?\n(?=## )/)
 
 <Meta title="Get started/AI Usage Guidelines" />
 
-<Markdown>{guidelines}</Markdown>
+<GuideArticle title="AI usage guidelines" intro={guideHeader.trim().split(/\r?\n\r?\n/)[1]} pattern="dots">
 
-## Resources
+{guideSections.map(section => {
+  const [heading, ...body] = section.split(/\r?\n/)
+  const title = heading.slice(3)
+  const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const content = body.join('\n').trim()
+  const prompt = id === 'prompt-to-give-your-agent' && content.match(/^```text\n([\s\S]+?)\n```\s*([\s\S]*)$/)
+  if (prompt) {
+    const [, text, attribution] = prompt
+    return (
+      <DocSection key={id} id={id} title={title} action={<CopyAgentPrompt prompt={text} />}>
+        <AgentPrompt prompt={text} />
+        <Markdown>{attribution}</Markdown>
+      </DocSection>
+    )
+  }
+  return <DocSection key={id} id={id} title={title}><Markdown>{content}</Markdown></DocSection>
+})}
+
+<DocSection id="resources" title="Resources">
 
 - <a href="./guides/ai-usage-guidelines.md" target="_blank" rel="noreferrer">Open this guide as plain Markdown</a> to share with an agent.
 - <a href="./USAGE.md" target="_blank" rel="noreferrer">Read USAGE.md</a> for setup, component APIs, and validation details.
 - <a href="./?path=/docs/get-started-start-project--docs" target="_top">Start a project</a> with the downloadable React starter.
 - <a href="./?path=/docs/foundation-design-token--docs" target="_top">Explore Design Token</a> for shared styles and Figma-to-code mappings.
 - <a href="./?path=/docs/pattern-category-selection--docs" target="_top">Try Category Selection</a> to compare Radio and Checkbox behaviour.
+
+</DocSection>
+
+</GuideArticle>

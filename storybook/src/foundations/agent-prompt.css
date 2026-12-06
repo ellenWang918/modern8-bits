@@ -1,0 +1,25 @@
+.m8-agent-prompt {
+  max-inline-size: 760px;
+  padding: clamp(var(--m8-space-4), 3vw, var(--m8-space-6));
+  border: var(--m8-stroke-hairline) solid var(--m8-border-default);
+  background: var(--m8-background-surface);
+}
+
+.m8-doc-guide .m8-agent-prompt p {
+  max-inline-size: 65ch;
+  margin: 0;
+  font: var(--m8-type-body-base-font);
+  font-family: var(--m8-presentation-font-interface);
+  overflow-wrap: anywhere;
+}
+
+.m8-doc-guide .m8-agent-prompt p + p { margin-block-start: var(--m8-space-4); }
+
+.m8-agent-prompt__action [role='status'] {
+  display: block;
+  margin-block-start: var(--m8-space-1);
+  color: var(--m8-text-secondary);
+  font: var(--m8-type-body-small-font);
+}
+
+.m8-agent-prompt__action [role='status']:empty { margin-block-start: 0; }
